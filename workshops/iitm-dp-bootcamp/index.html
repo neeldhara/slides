@@ -49,12 +49,13 @@
 .example .ex-way { display:inline-flex; align-items:center; border:1px solid var(--ex-line); padding:.22em .4em; border-radius:.35em; background:var(--ex-paper); font-size:.83em; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .example .ex-die { font-family:"DejaVu Sans","Apple Symbols","Segoe UI Symbol",sans-serif; color:var(--ex-accent); font-size:1.85em; line-height:1; }
 .example .ex-equation { font-size:1em; font-weight:620; line-height:1.4; overflow-wrap:anywhere; }
-.example .ex-grid-row { display:flex; flex-wrap:wrap; align-items:center; gap:1em; }
-.example .ex-board { display:grid; grid-template-columns:repeat(var(--ex-size),1fr); gap:.14em; }
-.example .ex-cell { display:grid; place-items:center; width:clamp(24px,2.9vw,42px); height:clamp(24px,2.9vw,42px); border:1px solid var(--ex-line); border-radius:.2em; padding:0; background:var(--ex-paper); font-size:.83em; font-weight:740; }
+.example .ex-grid-row { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:center; gap:clamp(8px,1vw,18px); }
+.example .ex-board { --cell-side:clamp(24px,min(2.6vw,4.1vh),36px); --cell-side:clamp(24px,min(2.6vw,4.1dvh),36px); display:grid; grid-template-columns:repeat(var(--ex-size),var(--cell-side)); gap:2px; }
+.example .ex-cell { display:grid; place-items:center; width:var(--cell-side); height:var(--cell-side); border:1px solid var(--ex-line); border-radius:.2em; padding:0; background:var(--ex-paper); font-size:.83em; font-weight:740; }
 .example .ex-cell.ex-route { color:var(--ex-accent); border-color:#72a891; background:#d9edde; }
 .example .ex-cell[aria-pressed="true"] { color:#fff; border-color:#4b5659; background:#4b5659; }
-.example .ex-path-control { display:grid; gap:.36em; }
+.example .ex-path-control { display:grid; justify-items:start; align-content:center; gap:.4em; }
+.example .ex-path-control .ex-result { flex-wrap:wrap; gap:.16em .4em; min-height:0; padding:.34em .48em; }
 .example .ex-note { font-size:.8em; color:var(--ex-muted); }
 .example .ex-books { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.3em; }
 .example .ex-book { display:flex; flex-direction:column; gap:.14em; align-items:flex-start; border:1px solid var(--ex-line); border-radius:.35em; padding:.44em .38em; background:var(--ex-paper); }
@@ -67,7 +68,6 @@
   .example { font-size:16px; }
   .example .ex-body { gap:.55em; }
   .example .ex-chip,.example .ex-slot { min-height:32px; min-width:32px; }
-  .example .ex-cell { width:30px; height:30px; }
 }
 .example .ex-tower { --ex-unit:clamp(23px,2.65vw,38px); display:grid; grid-template-columns:repeat(2,var(--ex-unit)); grid-template-rows:repeat(var(--ex-height),var(--ex-unit)); gap:0; padding:2px; border:1px solid #738779; border-radius:.22em; background:#fffdf7; }
 .example .ex-tile { margin:1px; border:1px solid #a17d45; border-radius:.12em; background:#efd097; }
@@ -355,6 +355,34 @@ button:disabled { opacity:.4; cursor:default; }
   #stage .problem-text h2 { font-size:clamp(40px,5.4vw,65px); }
   #stage .statement { font-size:clamp(17px,1.7vw,24px); }
   .slide-head { margin-bottom:9px; }
+}
+@media (max-height:740px) {
+  #stage #grid-problem .viewport { padding-block:10px; }
+  #grid-problem .ex-card { padding-block:12px; }
+}
+@media (max-width:550px) and (max-height:760px) {
+  #stage #grid-problem .viewport { padding-block:4px; }
+  #stage #grid-problem .problem-layout { gap:8px; }
+  #stage #grid-problem .problem-text h2 { margin:0 0 .1em; }
+  #stage #grid-problem .detail { margin-top:.25em; }
+  #grid-problem .taskmeta,#grid-problem .source-links { margin-top:.25em; }
+  #grid-problem .minihead { margin-bottom:3px; }
+  #stage #grid-problem .discussion { margin-top:.45em; padding-top:.35em; }
+}
+@media (min-width:751px) and (max-height:460px) {
+  #stage #grid-problem .viewport { padding-block:5px; }
+  #stage #grid-problem .problem-layout {
+    grid-template-areas:"problem label" "problem example" "discussion example";
+    grid-template-rows:auto 1fr auto; row-gap:3px; align-items:start;
+  }
+  #grid-problem .ex-card { display:contents; }
+  #grid-problem .problem-text { grid-area:problem; }
+  #grid-problem .minihead { grid-area:label; margin:0; }
+  #grid-problem .example { grid-area:example; }
+  #stage #grid-problem .problem-text h2 { margin:.05em 0 .18em; }
+  #stage #grid-problem .detail { margin-top:.35em; }
+  #grid-problem .taskmeta,#grid-problem .source-links { margin-top:.35em; }
+  #stage #grid-problem .discussion { grid-area:discussion; margin-top:3px; padding-top:3px; }
 }
 </style></head>
 <body>
@@ -1302,6 +1330,7 @@ const renderExample = (() => {
           board.append(cell);
         }
         const pathControl = el("div","ex-path-control");
+        result(pathControl,routes.length,routes.length===1 ? "valid path" : "valid paths");
         pathControl.append(el("span","ex-note","S = start · G = goal"));
         if (routes.length) {
           pathControl.append(el("strong","ex-note","Path " + (state.path+1) + " / " + routes.length));
@@ -1311,7 +1340,6 @@ const renderExample = (() => {
         }
         row.append(board,pathControl);
         area.append(row);
-        result(output,routes.length,routes.length===1 ? "valid path" : "valid paths");
       });
     }
     draw();
