@@ -68,32 +68,66 @@
 .example .ex-tower { --ex-unit:clamp(23px,2.65vw,38px); display:grid; grid-template-columns:repeat(2,var(--ex-unit)); grid-template-rows:repeat(var(--ex-height),var(--ex-unit)); gap:0; padding:2px; border:1px solid #738779; border-radius:.22em; background:#fffdf7; }
 .example .ex-tile { margin:1px; border:1px solid #a17d45; border-radius:.12em; background:#efd097; }
 .example .ex-tile.ex-wide { border-color:#527967; background:#a9d4ba; }
+.example .ex-dice-group { display:grid; gap:.25em; min-width:0; }
+.example .ex-dice-group-head,.example .ex-dice-title-row { display:flex; align-items:baseline; justify-content:space-between; gap:.7em; }
+.example .ex-dice-group-head { color:var(--ex-accent); font-size:.9em; }
+.example .ex-dice-count { color:var(--ex-muted); font-size:.87em; font-variant-numeric:tabular-nums; }
+.example .ex-dice-ways { display:flex; flex-wrap:wrap; gap:.26em; margin:0; padding:0; list-style:none; }
+.example .ex-dice-seq { margin:0; padding:.15em .45em; border:1px solid var(--ex-line); border-radius:.32em; font-size:.85em; color:var(--ex-ink); background:var(--ex-paper); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.example .ex-dice-totals,.example .ex-dice-jumps { display:flex; flex-wrap:wrap; gap:.35em; }
+.example .ex-dice-totals button { min-height:2.25em; }
+.example.ex-dice-dialog {
+  position:fixed; inset:0; width:min(900px,calc(100vw - 32px)); max-width:none;
+  max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px); margin:auto;
+  padding:0; border:1px solid var(--ex-line); border-radius:16px; color:var(--ex-ink);
+  background:var(--ex-paper); box-shadow:0 24px 85px #10241e50; font-family:var(--body,system-ui,sans-serif);
+  font-size:clamp(16px,1.45vw,23px); overflow:hidden;
+}
+.example.ex-dice-dialog[open] { display:flex; flex-direction:column; }
+.example.ex-dice-dialog::backdrop { background:#1027209e; }
+.example .ex-dice-dialog-head { flex:none; display:grid; gap:.6em; padding:1em 1.2em .8em; border-bottom:1px solid var(--ex-line); background:var(--ex-paper); }
+.example .ex-dice-title-row { align-items:center; }
+.example .ex-dice-title-row h2 { margin:0; font:700 1.45em/1.12 var(--display,system-ui,sans-serif); }
+.example .ex-dice-dialog-summary { margin:0; font-size:.9em; color:var(--ex-muted); }
+.example .ex-dice-jumps button { min-height:2.4em; min-width:3.5em; }
+.example .ex-dice-scroll { flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:0 1.2em .75em; }
+.example .ex-dice-scroll:focus-visible { outline:2px solid #ce6b34; outline-offset:-3px; }
+.example .ex-dice-scroll .ex-dice-group { padding:.8em 0; gap:.5em; }
+.example .ex-dice-scroll .ex-dice-group+.ex-dice-group { border-top:1px solid var(--ex-line); }
+.example .ex-dice-scroll h3 { margin:0; font:700 1.13em/1.25 var(--display,system-ui,sans-serif); }
+.example .ex-dice-scroll h3:focus-visible { outline:2px solid #ce6b34; outline-offset:2px; }
+.example .ex-dice-scroll .ex-dice-seq { padding:.25em .48em; }
+@media(max-width:550px) {
+  .example.ex-dice-dialog { width:calc(100vw - 14px); max-height:calc(100vh - 18px); max-height:calc(100dvh - 18px); border-radius:10px; }
+  .example .ex-dice-dialog-head { padding:.75em; gap:.5em; }
+  .example .ex-dice-scroll { padding:0 .75em .65em; }
+}
 .dp-stem { width:100%; min-width:0; text-align:left; }
 .dp-stem * { box-sizing:border-box; }
-.dp-stem .ds-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1vw,16px); }
-.dp-stem .ds-field { display:grid; align-content:start; gap:4px; min-width:0; padding:clamp(9px,1.4vw,20px); border:1px solid #89998e65; border-radius:10px; background:#f6f8f152; color:inherit; }
-.dp-stem .ds-label { font-size:clamp(15px,1.55vw,23px); font-weight:700; }
-.dp-stem .ds-question { font-size:clamp(13px,1.2vw,18px); line-height:1.3; }
-.dp-stem .ds-select { width:100%; margin-top:4px; padding:7px 9px; overflow:hidden; text-overflow:ellipsis; border:1px solid #91a196; border-radius:6px; background:#fff; color:#23392e; font:inherit; font-size:clamp(13px,1.15vw,17px); cursor:pointer; }
-.dp-stem .ds-choice { font-size:clamp(12px,1.03vw,16px); line-height:1.25; font-weight:550; color:inherit; }
-.dp-stem .ds-choice[hidden] { display:none; }
-.dp-stem .ds-filled .ds-select { color:#3f5245; }
-.dp-stem .ds-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 0; }
-.dp-stem button { font:inherit; font-size:clamp(13px,1.2vw,18px); font-weight:650; line-height:1.2; border-radius:7px; padding:9px 14px; cursor:pointer; }
+.dp-stem .ds-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(8px,1.2vw,20px); }
+.dp-stem .ds-field { display:grid; align-content:start; min-width:0; gap:4px; padding:clamp(10px,1.25vw,20px); border:1px solid #b6c2b7; border-radius:10px; background:#fffef8; color:inherit; }
+.dp-stem .ds-label { font-weight:750; font-size:clamp(15px,1.5vw,23px); }
+#stage .dp-stem p.ds-question { font-size:clamp(13px,1.12vw,18px); line-height:1.25; margin:0 0 2px; }
+.dp-stem .ds-input { padding:7px 9px; width:100%; min-height:3.05em; resize:vertical; border:1px solid #91a196; border-radius:5px; font:clamp(14px,1.13vw,18px)/1.3 ui-monospace,SFMono-Regular,Consolas,monospace; color:#173e30; background:white; }
+.dp-stem .ds-input::placeholder { color:#65776c; font-size:.92em; }
+.dp-stem .ds-input[aria-invalid=true] { border-color:#ac4126; }
+.dp-stem .ds-error { font-size:clamp(12px,1.02vw,16px); font-weight:610; line-height:1.3; color:#92391f; }
+.dp-stem .ds-error:empty,.dp-stem .ds-notice:empty { display:none; }
+.dp-stem .ds-guide { font-size:clamp(12px,1.03vw,16px); color:#314c3d; }
+.dp-stem .ds-guide summary { cursor:pointer; font-weight:700; width:fit-content; padding:3px 0; }
+.dp-stem .ds-guide-body { padding:4px 0 0; }
+#stage .dp-stem .ds-guide-body p { font-size:inherit; margin:3px 0 8px; line-height:1.35; }
+.dp-stem .ds-format-example { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.95em; }
+.dp-stem .ds-controls { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:12px 0 0; }
+.dp-stem button { font:650 clamp(13px,1.13vw,18px)/1.2 inherit; font-family:inherit; font-size:clamp(13px,1.13vw,18px); font-weight:650; border-radius:7px; padding:9px 13px; cursor:pointer; }
 .dp-stem .ds-primary { color:white; background:#195640; border:1px solid #195640; }
 .dp-stem .ds-secondary { color:#294437; background:#f8faf4; border:1px solid #b3bfb2; }
 .dp-stem .ds-quiet { background:transparent; border:1px solid transparent; color:inherit; }
-.dp-stem button:focus-visible,.dp-stem select:focus-visible { outline:3px solid #de973a; outline-offset:2px; }
-.dp-stem .ds-notice { font-size:clamp(13px,1.2vw,18px); font-weight:600; margin-top:8px; }
-.dp-stem .ds-code { margin:10px 0 0; padding:14px 18px; background:#132920; color:#f2f5e9; width:100%; max-height:clamp(135px,48vh,560px); overflow:auto; font:clamp(12px,1.12vw,18px)/1.46 ui-monospace,SFMono-Regular,Consolas,monospace; border-radius:9px; white-space:pre; box-shadow:none; }
+.dp-stem button:focus-visible,.dp-stem summary:focus-visible,.dp-stem textarea:focus-visible { outline:3px solid #b56832; outline-offset:2px; }
+.dp-stem .ds-notice { font-size:clamp(13px,1.13vw,18px); margin-top:7px; font-weight:630; }
+.dp-stem .ds-code { margin:10px 0 0; padding:14px 18px; background:#132920; color:#f2f5e9; width:100%; max-height:clamp(135px,50vh,570px); overflow:auto; font:clamp(12px,1.12vw,18px)/1.46 ui-monospace,SFMono-Regular,Consolas,monospace; border-radius:9px; white-space:pre; box-shadow:none; }
 .dp-stem .ds-code code { background:none; color:inherit; font:inherit; display:block; max-height:none; overflow:visible; white-space:inherit; padding:0; }
-@media (max-width:620px) { .dp-stem .ds-grid { grid-template-columns:1fr; gap:5px; } .dp-stem .ds-field { padding:7px 10px; grid-template-columns:auto 1fr; align-items:center; gap:3px 8px; } .dp-stem .ds-question { display:none; } .dp-stem .ds-choice { grid-column:1/-1; } .dp-stem .ds-select { margin:0; } }
-.dp-stem .ds-picker { position:relative; display:block; margin-top:4px; border-radius:6px; border:1px solid #91a196; color:#23392e; background:white; }
-.dp-stem .ds-picker::after { content:'▾'; position:absolute; right:9px; top:50%; transform:translateY(-50%); pointer-events:none; }
-.dp-stem .ds-choice { display:block; padding:8px 23px 8px 9px; font-size:clamp(13px,1.12vw,17px); }
-.dp-stem .ds-picker .ds-select { opacity:0; position:absolute; inset:0; margin:0; width:100%; height:100%; }
-.dp-stem .ds-picker:focus-within { outline:3px solid #de973a; outline-offset:2px; }
-@media(max-width:620px) { .dp-stem .ds-picker { margin:0; } }
+@media(max-width:650px) { .dp-stem .ds-grid { grid-template-columns:1fr; gap:7px; } .dp-stem .ds-field { padding:8px 10px; } .dp-stem .ds-input { font-size:16px; } .dp-stem .ds-controls { margin-top:8px; } }
 .dp-board{width:100%;min-width:0;color:#e9ede8;font-family:inherit}
 .dp-board .dp-board-toolbar{display:flex;align-items:center;justify-content:flex-start;gap:18px;flex-wrap:wrap;margin:0 0 10px}
 .dp-board .dp-board-tools,.dp-board .dp-board-colors,.dp-board .dp-board-history{display:flex;align-items:center;gap:5px}
@@ -114,6 +148,10 @@
 .dp-board .dp-board-editor textarea{box-sizing:border-box;resize:none;width:100%;font:17px/1.35 ui-monospace,Menlo,Consolas,monospace;background:#172f29;border:0;color:#f2f5e7;padding:6px}
 .dp-board .dp-board-hint{font-family:inherit;font-size:clamp(11px,1.03vw,15px);font-weight:500;line-height:1.3;text-align:left;margin-top:6px;color:var(--muted,#758680)}
 @media(max-width:620px){.dp-board .dp-board-toolbar{gap:8px}.dp-board .dp-board-toolbar button{padding:6px 8px}.dp-board .dp-board-colors button{padding:0;width:20px;height:20px;min-height:20px}.dp-board .dp-board-surface{height:42vh}}
+
+.dp-board,.dp-board .dp-board-toolbar,.dp-board .dp-board-toolbar *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dp-board .dp-board-toolbar button{touch-action:manipulation}
+.dp-board .dp-board-editor textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 :root {
   --paper:#f8f7ef; --card:#fffef8; --ink:#192e28; --forest:#194c3d;
   --muted:#54665c; --copper:#a54e25; --hair:#ced3c7;
@@ -300,7 +338,7 @@ button:disabled { opacity:.4; cursor:default; }
         <div class="ex-card">
           <div class="minihead">Explore an example</div>
           <div class="example"></div>
-          <p class="discussion">For a target of 4, how many sequences end with a 1? Where did those sequences come from?</p>
+          <p class="discussion">Set the target to 4. Remove the first roll from every sequence that starts with 1. Which smaller target do the remaining rolls solve?</p>
         </div>
       </div></div>
     </section>
@@ -842,30 +880,170 @@ const renderExample = (() => {
     parent.append(bar);
   }
 
-  function examples(parent, lines, count, dice = false) {
+  function examples(parent, lines, count) {
     if (!lines.length) return;
     const area = section(parent, count > lines.length ? 'Examples · ' + lines.length + ' of ' + count : 'Examples');
     const list = el("div","ex-ways");
-    for (const line of lines) {
-      const group = el("span","ex-way");
-      group.setAttribute("aria-label", line.join(" plus ") || "empty sequence");
-      if (!line.length) group.textContent = "∅";
-      else if (dice) {
-        for (const face of line) group.append(el("span","ex-die",["","⚀","⚁","⚂","⚃","⚄","⚅"][face]));
-      } else {
-        group.textContent = line.join(" + ");
-      }
-      list.append(group);
-    }
+    for (const line of lines) list.append(el("span","ex-way",line.join(" + ")));
     area.append(list);
   }
 
+  function rollsByFirstFace(target) {
+    const groups = [];
+    for (let first=1; first<=Math.min(6,target); first++) {
+      const sequences = [], path = [first];
+      function extend(remaining) {
+        if (remaining===0) { sequences.push(path.slice()); return; }
+        for (let face=1; face<=Math.min(6,remaining); face++) {
+          path.push(face);
+          extend(remaining-face);
+          path.pop();
+        }
+      }
+      extend(target-first);
+      groups.push({first,sequences});
+    }
+    return groups;
+  }
+
+  function rollGroup(group, inDialog) {
+    const area = el("div","ex-dice-group");
+    area.dataset.face = String(group.first);
+    const header = el("div","ex-dice-group-head");
+    const title = el(inDialog ? "h3" : "strong","","First roll " + group.first);
+    const n = group.sequences.length;
+    header.append(title,el("span","ex-dice-count", n + (n===1 ? " sequence" : " sequences")));
+    if (inDialog) { title.id="ex-dice-first-"+group.first; title.tabIndex=-1; }
+    const sequences = el("ul","ex-dice-ways");
+    sequences.setAttribute("role","list");
+    sequences.setAttribute("aria-label","Sequences starting with " + group.first);
+    for (const path of group.sequences) {
+      const item = el("li","ex-dice-seq","[" + path.join(", ") + "]");
+      item.dataset.rolls = path.join(",");
+      sequences.append(item);
+    }
+    area.append(header,sequences);
+    return area;
+  }
+
+  function diceSequenceDialog(target, total, groups, trigger, firstFace) {
+    const dialog = el("dialog","example ex-dice-dialog");
+    dialog.setAttribute("aria-labelledby","ex-dice-dialog-title");
+    dialog.setAttribute("aria-describedby","ex-dice-dialog-summary");
+    const header = el("header","ex-dice-dialog-head");
+    const top = el("div","ex-dice-title-row");
+    const title = el("h2","","Roll sequences for " + target);
+    title.id = "ex-dice-dialog-title";
+    const close = button("Close","ex-secondary",() => dialog.close(),"Close roll sequences");
+    close.dataset.closeDice = "";
+    close.autofocus = true;
+    top.append(title,close);
+    const summary = el("p","ex-dice-dialog-summary",total + " ordered sequences. Jump to a first roll to inspect its group.");
+    summary.id = "ex-dice-dialog-summary";
+    const jumps = el("div","ex-dice-jumps");
+    jumps.setAttribute("role","group");
+    jumps.setAttribute("aria-label","Jump to first roll");
+    const scroll = el("div","ex-dice-scroll");
+    scroll.tabIndex = 0;
+    scroll.setAttribute("role","region");
+    scroll.setAttribute("aria-label","All roll sequences by first roll");
+    function jump(face) {
+      const heading = scroll.querySelector("#ex-dice-first-"+face);
+      const group = heading.closest(".ex-dice-group");
+      scroll.scrollTop += group.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
+      heading.focus({preventScroll:true});
+    }
+    for (const group of groups) {
+      const n = group.sequences.length;
+      const jumpButton = button(group.first+" · "+n,"ex-secondary",() => jump(group.first),
+        "First roll " + group.first + ", " + n + (n===1 ? " sequence" : " sequences"));
+      jumpButton.dataset.jumpFace = String(group.first);
+      jumpButton.setAttribute("aria-controls","ex-dice-first-"+group.first);
+      jumps.append(jumpButton);
+      scroll.append(rollGroup(group,true));
+    }
+    header.append(top,summary,jumps);
+    dialog.append(header,scroll);
+    dialog.addEventListener("keydown",event => {
+      event.stopPropagation();
+      if (event.key==="Escape") {event.preventDefault(); dialog.close(); return;}
+      if (event.key==="Tab") {
+        const controls = [...dialog.querySelectorAll("button"),scroll];
+        const active = document.activeElement;
+        const i = scroll.contains(active) ? controls.length-1 : controls.indexOf(active);
+        event.preventDefault();
+        const next = (i+(event.shiftKey ? -1 : 1)+controls.length)%controls.length;
+        controls[next].focus({preventScroll:true});
+        return;
+      }
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      const amount = {ArrowDown:40, ArrowUp:-40, PageDown:scroll.clientHeight*.85, PageUp:-scroll.clientHeight*.85};
+      if (Object.hasOwn(amount,event.key)) {
+        event.preventDefault();
+        scroll.scrollTop += amount[event.key];
+      } else if (event.key==="Home" || event.key==="End") {
+        event.preventDefault();
+        scroll.scrollTop = event.key==="Home" ? 0 : scroll.scrollHeight;
+      }
+    });
+    dialog.addEventListener("click",event => {
+      if (event.target!==dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX<bounds.left || event.clientX>bounds.right || event.clientY<bounds.top || event.clientY>bounds.bottom) dialog.close();
+    });
+    dialog.addEventListener("close",() => {
+      window.removeEventListener("hashchange",dismissOnNavigation);
+      dialog.remove();
+      if (trigger.isConnected && trigger.getClientRects().length) trigger.focus({preventScroll:true});
+    },{once:true});
+    function dismissOnNavigation() { if (dialog.open) dialog.close(); }
+    window.addEventListener("hashchange",dismissOnNavigation);
+    document.body.append(dialog);
+    dialog.showModal();
+    if (firstFace) jump(firstFace);
+    else close.focus({preventScroll:true});
+  }
+
+  function diceExample(root,state) {
+    const output = el("div","ex-body");
+    slider(root,"Target sum",1,10,state.target,target => {state.target=target; draw();});
+    root.append(output);
+    function draw() {
+      restoreArea(output,() => {
+        const target = state.target;
+        const groups = rollsByFirstFace(target);
+        const total = groups.reduce((sum,g) => sum+g.sequences.length,0);
+        result(output,total,total===1 ? "ordered roll sequence" : "ordered roll sequences");
+        const area = section(output,"Grouped by first roll");
+        if (target<=4) {
+          for (const group of groups) area.append(rollGroup(group,false));
+          return;
+        }
+        const totals = el("div","ex-dice-totals");
+        for (const group of groups) {
+          const n = group.sequences.length;
+          const text = "First roll " + group.first + " · " + n;
+          const pick = button(text,"ex-secondary",() => diceSequenceDialog(target,total,groups,pick,group.first),
+            "Show the " + n + (n===1 ? " sequence" : " sequences") + " starting with " + group.first);
+          pick.setAttribute("aria-haspopup","dialog");
+          pick.dataset.firstRoll=String(group.first);
+          pick.dataset.subtotal=String(n);
+          totals.append(pick);
+        }
+        const all = button("Show all "+total+" sequences","ex-action",() => diceSequenceDialog(target,total,groups,all));
+        all.dataset.allDice = "";
+        all.setAttribute("aria-haspopup","dialog");
+        area.append(totals,all);
+      });
+    }
+    draw();
+  }
+
   function coinExample(id, root, state) {
-    const isDice = id === "dice";
     const ordered = id !== "coins2";
     const smallest = id === "mincoins";
     const output = el("div","ex-body");
-    slider(root, isDice ? "Target sum" : "Target amount", 1, isDice ? 10 : 15, state.target, value => {
+    slider(root, "Target amount", 1, 15, state.target, value => {
       state.target = value;
       draw();
     });
@@ -873,8 +1051,8 @@ const renderExample = (() => {
 
     function draw() {
       restoreArea(output, () => {
-        const values = isDice ? [1,2,3,4,5,6] : state.values;
-        if (!isDice) {
+        const values = state.values;
+        {
           const selection = section(output,"Available denominations");
           const chips = el("div","ex-chips");
           for (let c = 1; c <= 7; c++) {
@@ -927,9 +1105,9 @@ const renderExample = (() => {
             if (sum <= t) queue.push({sum, path:[...item.path,values[i]], first:ordered ? 0 : i});
           }
         }
-        const what = isDice ? "roll sequence" : ordered ? "ordered coin sequence" : "distinct coin multiset";
+        const what = ordered ? "ordered coin sequence" : "distinct coin multiset";
         result(output,ways[t],what + (ways[t] === 1 ? "" : "s"));
-        examples(output,traces,ways[t],isDice);
+        examples(output,traces,ways[t]);
       });
     }
     draw();
@@ -1203,7 +1381,8 @@ const renderExample = (() => {
     const state = saved.get(id) || initial[id];
     if (!state) return;
     saved.set(id,state);
-    if (["dice","mincoins","coins1","coins2"].includes(id)) coinExample(id,root,state);
+    if (id==="dice") diceExample(root,state);
+    if (["mincoins","coins1","coins2"].includes(id)) coinExample(id,root,state);
     if (id==="digits") digitsExample(root,state);
     if (id==="grid") gridExample(root,state);
     if (id==="books") booksExample(root,state);
@@ -1214,228 +1393,481 @@ const renderExample = (() => {
 window.renderExample = renderExample;
 
 </script><script>
-/* Each row describes one coherent DP formulation. Each selected field supplies
-   its own snippet to the compiler below. Equal fields can be shared by rows. */
+/* The classroom notation is parsed into small expression trees. Only known
+   indices, guarded reductions and compatible scheduling patterns are emitted. */
 const DPStems = (() => {
-  const P = (label, code) => ({label, code});
-  const mod = 'const int MOD = 1000000007;';
-  const sumInput = 'int n;\ncin >> n;';
-  const coinInput = 'int n, x;\ncin >> n >> x;\nvector<int> coin(n);\nfor (int &c : coin) cin >> c;';
-  const digitStep = 'for (int t = s; t > 0; t /= 10) {\n    int d = t % 10;\n    if (d != 0) ';
-  const countSpace = target => 'vector<int> dp(' + target + ' + 1, 0);';
-  const countBase = index => P('One empty way at ' + index + ', zero elsewhere', 'dp[' + index + '] = 1;');
-  const answer = (word, index) => P(word + ' at ' + index, 'cout << dp[' + index + '] << "\\n";');
-  const addTo = (a,b) => 'dp['+a+'] = (dp['+a+'] + dp['+b+']) % MOD;';
-  function countSum(dice) {
-    const target = dice ? 'n' : 'x';
-    const item = dice ? 'd' : 'c';
-    const family = dice ? 'rolls' : 'coins';
-    const inner = dice ? 'for (int d = 1; d <= 6; ++d)' : 'for (int c : coin)';
+  'use strict';
+  const specs = {};
+  const prompts = ['State space','Transitions','Base case','Final answer'];
+  const questions = ['What does one table entry represent?','How can earlier entries determine this entry?','What can we fill before the first iteration?','Which value should the program print?'];
+  const notation = {
+    state:'Declare a table as name[index:low..high]. Bounds are inclusive. Separate dimensions with commas and tables with a semicolon. You can choose a table name such as ways or best.',
+    transition:'Write left = right. Use table[index], parentheses, +, − or *, and the functions listed for this problem. Separate simultaneous equations with semicolons or newlines.',
+    base:'Write one or more starting assignments. A semicolon or a newline separates assignments. A wildcard * denotes all indices only where this problem’s guide uses it.',
+    output:'Type a value or an expression. You can start with return. The generated program handles standard input and output.'
+  };
+  const sumInput='int n;\ncin >> n;';
+  const coinInput='int n, x;\ncin >> n >> x;\nvector<int> coin(n);\nfor (int &c : coin) cin >> c;';
+  const MOD='const long long MOD = 1000000007;';
+  const seqHelp=(target,step,choices)=>[
+    'Use one axis s over the attainable totals, including both 0 and '+target+'. A cell can count completed sequences of total s, or continuations from s.',
+    'Use sum(term) over '+choices+'. The compiler considers each possible '+step+' for a fixed total s, guards indices outside 0..'+target+', and reduces each addition modulo 10⁹+7. Read smaller totals going upward or larger totals going downward.',
+    'The empty sequence has one realization. Initialize its endpoint to 1; all other counts begin at 0.',
+    'Return the count at the opposite endpoint from the empty sequence. Use your table name and either 0 or '+target+' as its index.'
+  ];
+  function sequence(dice) {
+    const target=dice?'n':'x', d=dice?'d':'c';
+    const domain=dice?'for (int d=1; d<=6; ++d)':'for (int c : coin)';
+    return {input:(dice?sumInput:coinInput)+'\n'+MOD,help:seqHelp(target,dice?'roll':'coin',dice?'die faces d = 1..6':'input coin values c'),variants:[0,1].map(reverse=>{
+      const left=reverse?target:'0',right=reverse?'0':target;
+      const loop=reverse?'for (int s='+target+'-1; s>=0; --s)':'for (int s=1; s<='+target+'; ++s)';
+      return {fields:['dp[s:0..'+target+']','dp[s] = sum(dp[s'+(reverse?'+':'-')+d+'])','dp['+left+'] = 1','dp['+right+']'],
+        setup:'vector<long long> dp('+target+'+1, 0);',seed:'dp['+left+'] = @R0;',
+        step:loop+' {\n  '+domain+' {\n    if ('+(reverse?d+' <= '+target+'-s':d+' <= s')+') dp[s] = (dp[s] + @R0) % MOD;\n  }\n}', reductions:['sum'],
+        output:'cout << @R0 << "\\n";'};
+    })};
+  }
+  specs.dice=sequence(true); specs.coins1=sequence(false);
+  specs.mincoins={input:coinInput,help:[
+    'Use dp[s:0..x]. A cell can record minimum cost to make sum s or minimum extra cost to finish from total s.',
+    'For each coin c, minimize its one-coin cost plus the adjacent state with min(term). For a constant one-coin cost, 1 + min(term) is also valid. Bounds checks discard unusable c; an unreachable predecessor contributes no finite improvement. Scan s upward when it reads s−c, downward when it reads s+c.',
+    'Give the empty choice cost zero at the appropriate endpoint. The compiler initializes the other entries to INF = x + 1.',
+    'Use orMinusOne(value) to print −1 for an unreachable target; otherwise it prints the value. Names are case-sensitive.'
+  ],variants:[0,1].map(rev=>{
+    const start=rev?'x':'0',end=rev?'0':'x', term='dp[s'+(rev?'+':'-')+'c]';
+    return {fields:['dp[s:0..x]','dp[s] = min(1 + '+term+')','dp['+start+'] = 0','orMinusOne(dp['+end+'])'],setup:'const long long INF = x + 1;\nvector<long long> dp(x + 1, INF);',seed:'dp['+start+'] = @R0;',
+      step:(rev?'for (int s=x-1; s>=0; --s)':'for (int s=1; s<=x; ++s)')+' {\n  for (int c : coin) {\n    if ('+(rev?'c <= x-s':'c <= s')+') dp[s] = min(dp[s], @R0);\n  }\n}',reductions:['min'],
+      atoms:{['orMinusOne(dp['+end+'])']:'(dp['+end+'] == INF ? -1LL : dp['+end+'])'},output:'cout << @R0 << "\\n";'};
+  })};
+  specs.coins2={input:coinInput+'\n'+MOD,help:[
+    'Use dp[s:0..x]. Think of each row as the sums reachable using the coin types processed so far. The current row overwrites the previous one.',
+    'For a fixed coin c, keep the current count and add the ways using one more c. Coin types form the outer loop. Forward totals update s upward from c; the complement view updates s downward from x−c. The compiler guards the adjacent index and reduces modulo 10⁹+7.',
+    'Choose the sum corresponding to an empty multiset and give it one way. Other counts start at zero.',
+    'The answer is the entry at x for counts of sums already formed, or at 0 for completions to x.'
+  ],variants:[0,1].map(rev=>{
+    const start=rev?'x':'0', end=rev?'0':'x';return {fields:['dp[s:0..x]','dp[s] = dp[s] + dp[s'+(rev?'+':'-')+'c]','dp['+start+'] = 1','dp['+end+']'],
+      setup:'vector<long long> dp(x + 1, 0);',seed:'dp['+start+'] = @R0;',
+      step:'for (int c : coin) {\n  '+(rev?'for (int s=x-c; s>=0; --s)':'for (int s=c; s<=x; ++s)')+' {\n    dp[s] = (@R0) % MOD;\n  }\n}',output:'cout << @R0 << "\\n";'};
+  })};
+  specs.digits={input:sumInput,help:[
+    'Use a single axis s from 0 to n. A cell may hold the cost from s to zero, or the best cost found from n to s.',
+    'd ranges over nonzero decimal digits of s. To compute a cell from lower values, use min(term) over d and scan upward. For the reverse exploration, update dp[s−d] = min(old cost, proposed cost), visiting larger s first. The scaffold extracts digits and skips 0.',
+    'Give the origin of the chosen view cost zero. Other entries start at INF = n + 1.',
+    'Print the cost at the other endpoint. For example, the target for a forward exploration from n is 0.'
+  ],variants:[0,1].map(rev=>{
+    const start=rev?'n':'0',end=rev?'0':'n';
+    return {fields:['dp[s:0..n]',rev?'dp[s-d] = min(dp[s-d], dp[s]+1)':'dp[s] = min(dp[s-d] + 1)','dp['+start+'] = 0','dp['+end+']'],
+      setup:'vector<long long> dp(n+1, n+1);',seed:'dp['+start+'] = @R0;',
+      step:(rev?'for (int s=n; s>0; --s)':'for (int s=1; s<=n; ++s)')+' {\n  for (int digits=s; digits>0; digits/=10) {\n    int d = digits % 10;\n    if (d != 0) '+(rev?'dp[s-d] = @R0;':'dp[s] = min(dp[s], @R0);')+'\n  }\n}',reductions:rev?[]:['min'],output:'cout << @R0 << "\\n";'};
+  })};
+// These logical two-dimensional tables can use one or two rows in the emitted code.
+{
+  const modInput = 'const int MOD = 1000000007;';
+  const gridInput = [
+    'int n;', 'cin >> n;', 'vector<string> grid(n);',
+    'for (auto &row : grid) cin >> row;', modInput
+  ].join('\n');
+  function gridVariant(reverse) {
+    const origin = reverse ? 'n-1,n-1' : '0,0';
+    const finish = reverse ? '0,0' : 'n-1,n-1';
+    const vertical = reverse ? 'dp[r+1,c]' : 'dp[r-1,c]';
+    const horizontal = reverse ? 'dp[r,c+1]' : 'dp[r,c-1]';
+    const originCell = reverse ? 'grid[n-1][n-1]' : 'grid[0][0]';
+    const r = reverse ? 'for (int r = n-1; r >= 0; --r)' : 'for (int r = 0; r < n; ++r)';
+    const c = reverse ? 'for (int c = n-1; c >= 0; --c)' : 'for (int c = 0; c < n; ++c)';
+    const baseIndex = reverse ? '[n-1][n-1]' : '[0][0]';
     return {
-      input: (dice ? sumInput : coinInput) + '\n' + mod,
-      rows: [
-        [P('dp[s] counts sequences totaling s', countSpace(target)),
-          P('Append one of the '+family+' to a shorter sequence', 'for (int s = 1; s <= '+target+'; ++s) {\n  '+inner+' {\n    if ('+item+' <= s) '+addTo('s','s - '+item)+'\n  }\n}'),
-          countBase('0'), answer('Number of sequences',target)],
-        [P('dp[s] counts ways to finish from running total s', countSpace(target)),
-          P('Choose the next '+(dice?'roll':'coin')+' and count its completions', 'for (int s = '+target+' - 1; s >= 0; --s) {\n  '+inner+' {\n    if ('+item+' <= '+target+' - s) '+addTo('s','s + '+item)+'\n  }\n}'),
-          countBase(target), answer('Number of sequences','0')]
-      ]
+      fields:[
+        'dp[r:0..n-1,c:0..n-1]',
+        'dp[r,c] = '+vertical+' + '+horizontal,
+        'dp['+origin+'] = open('+origin+')', 'dp['+finish+']'
+      ],
+      setup:'vector<vector<int>> dp(n, vector<int>(n, 0));',
+      seed:'dp'+baseIndex+' = @R0;',
+      step: r+' {\n  '+c+' {\n    if (grid[r][c] == \'*\' || ('+
+        (reverse ? 'r == n-1 && c == n-1' : 'r == 0 && c == 0')+')) continue;\n    '+
+        (reverse ? 'long long vertical = r+1 < n ? dp[r+1][c] : 0;\n    long long horizontal = c+1 < n ? dp[r][c+1] : 0;'
+                 : 'long long vertical = r > 0 ? dp[r-1][c] : 0;\n    long long horizontal = c > 0 ? dp[r][c-1] : 0;')+
+        '\n    dp[r][c] = (@R0) % MOD;\n  }\n}',
+      output:'cout << (@R0) << "\\n";',
+      atoms:{[vertical]:'vertical',[horizontal]:'horizontal',['open('+origin+')']:'('+originCell+" == '.')"}
     };
   }
-  const INFspace = 'const int INF = x + 1;\nvector<int> dp(x + 1, INF);';
-  const bestCoin = (label,index) => P(label, 'cout << (dp['+index+'] == INF ? -1 : dp['+index+']) << "\\n";');
-  const data = {
-    dice: countSum(true),
-    coins1: countSum(false),
-    mincoins: {
-      input: coinInput, rows: [
-        [P('dp[s] is the fewest coins totaling s', INFspace),
-          P('Remove the last coin and minimize 1 + dp[s − c]', 'for (int s = 1; s <= x; ++s) {\n  for (int c : coin) {\n    if (c <= s) dp[s] = min(dp[s], 1 + dp[s - c]);\n  }\n}'),
-          P('Zero coins at sum 0, infinity elsewhere','dp[0] = 0;'), bestCoin('dp[x], or −1 if unreachable','x')],
-        [P('dp[s] is the fewest extra coins needed from total s', INFspace),
-          P('Choose the next coin and minimize 1 + dp[s + c]', 'for (int s = x - 1; s >= 0; --s) {\n  for (int c : coin) {\n    if (c <= x - s) dp[s] = min(dp[s], 1 + dp[s + c]);\n  }\n}'),
-          P('Zero extra coins at x, infinity elsewhere','dp[x] = 0;'), bestCoin('dp[0], or −1 if unreachable','0')]
-      ]
-    },
-    coins2: {
-      input: coinInput+'\n'+mod, rows: [
-        [P('After each type, dp[s] counts multisets totaling s',countSpace('x')),
-          P('Process each type c, then scan s upward and add dp[s − c]', 'for (int c : coin) {\n  for (int s = c; s <= x; ++s) {\n    '+addTo('s','s - c')+'\n  }\n}'),
-          countBase('0'), answer('Number of multisets','x')],
-        [P('After each type, dp[s] counts multisets that extend s to x',countSpace('x')),
-          P('Process each type c, then scan s downward and add dp[s + c]', 'for (int c : coin) {\n  for (int s = x - c; s >= 0; --s) {\n    '+addTo('s','s + c')+'\n  }\n}'),
-          countBase('x'), answer('Number of multisets','0')]
-      ]
-    },
-    digits: {
-      input: sumInput, rows: [
-        [P('dp[s] is the minimum steps from s to zero', 'vector<int> dp(n + 1, n + 1);'),
-          P('Try each nonzero digit d of s and minimize 1 + dp[s − d]', 'for (int s = 1; s <= n; ++s) {\n  '+digitStep+'dp[s] = min(dp[s], 1 + dp[s - d]);\n  }\n}'),
-          P('Zero steps at 0, infinity elsewhere','dp[0] = 0;'),answer('Minimum steps','n')],
-        [P('dp[s] is the minimum steps from the original n to s', 'vector<int> dp(n + 1, n + 1);'),
-          P('Visit s from large to small and relax s − d for each digit d', 'for (int s = n; s > 0; --s) {\n  if (dp[s] > n) continue;\n  '+digitStep+'dp[s - d] = min(dp[s - d], 1 + dp[s]);\n  }\n}'),
-          P('Zero steps at n, infinity elsewhere','dp[n] = 0;'),answer('Minimum steps','0')]
-      ]
-    },
-    grid: {
-      input: sumInput+'\nvector<string> grid(n);\nfor (auto &row : grid) cin >> row;\n'+mod, rows: [
-        [P('dp[r][c] counts paths from the start to (r, c)', 'vector<vector<int>> dp(n, vector<int>(n));'),
-          P('At each open cell add paths from above and from the left', 'for (int r = 0; r < n; ++r) {\n  for (int c = 0; c < n; ++c) {\n    if (grid[r][c] == \'*\' || (r == 0 && c == 0)) continue;\n    int up = r ? dp[r - 1][c] : 0;\n    int left = c ? dp[r][c - 1] : 0;\n    dp[r][c] = (up + left) % MOD;\n  }\n}'),
-          P('One path at the start if open, zero elsewhere',"dp[0][0] = (grid[0][0] == '.');"),
-          P('Number of paths at the bottom-right cell','cout << dp[n - 1][n - 1] << "\\n";')],
-        [P('dp[r][c] counts paths from (r, c) to the finish', 'vector<vector<int>> dp(n, vector<int>(n));'),
-          P('At each open cell add completions below and to the right', 'for (int r = n - 1; r >= 0; --r) {\n  for (int c = n - 1; c >= 0; --c) {\n    if (grid[r][c] == \'*\' || (r == n - 1 && c == n - 1)) continue;\n    int down = r + 1 < n ? dp[r + 1][c] : 0;\n    int right = c + 1 < n ? dp[r][c + 1] : 0;\n    dp[r][c] = (down + right) % MOD;\n  }\n}'),
-          P('One path at the finish if open, zero elsewhere',"dp[n - 1][n - 1] = (grid[n - 1][n - 1] == '.');"),
-          P('Number of completions at the top-left cell','cout << dp[0][0] << "\\n";')]
-      ]
-    },
-    books: {
-      input: 'int n, x;\ncin >> n >> x;\nvector<int> price(n), pages(n);\nfor (int &v : price) cin >> v;\nfor (int &v : pages) cin >> v;', rows: [
-        [P('After each book, dp[b] is the most pages costing at most b','vector<int> dp(x + 1);'),
-          P('Skip or buy once, updating budgets from high to low', 'for (int i = 0; i < n; ++i) {\n  for (int b = x; b >= price[i]; --b) {\n    dp[b] = max(dp[b], dp[b - price[i]] + pages[i]);\n  }\n}'),
-          P('With no books, every budget earns zero pages','fill(dp.begin(), dp.end(), 0);'),answer('Maximum pages','x')],
-        [P('After each book, dp[b] is the most pages costing exactly b','vector<int> dp(x + 1);'),
-          P('Skip or buy once from a reachable exact spend, scanning downward', 'for (int i = 0; i < n; ++i) {\n  for (int b = x; b >= price[i]; --b) {\n    int previous = dp[b - price[i]];\n    if (previous >= 0) dp[b] = max(dp[b], previous + pages[i]);\n  }\n}'),
-          P('Only spend zero is reachable initially, with zero pages','fill(dp.begin(), dp.end(), -1);\ndp[0] = 0;'),
-          P('Best reachable value over budgets 0 through x','cout << *max_element(dp.begin(), dp.end()) << "\\n";')]
-      ]
-    }
-  };
-  const rolling = 'vector<int> dp(m + 2, 0), next(m + 2, 0);';
-  const arrayTransition = loop => loop + ' {\n  fill(next.begin(), next.end(), 0);\n  for (int v = 1; v <= m; ++v) {\n    if (a[i] != 0 && a[i] != v) continue;\n    next[v] = (0LL + dp[v - 1] + dp[v] + dp[v + 1]) % MOD;\n  }\n  dp.swap(next);\n}';
-  const arrayAnswer = 'int total = 0;\nfor (int v = 1; v <= m; ++v) total = (total + dp[v]) % MOD;\ncout << total << "\\n";';
-  data.array = {input: 'int n, m;\ncin >> n >> m;\nvector<int> a(n);\nfor (int &v : a) cin >> v;\n'+mod, rows:[
-    [P('dp[v] counts valid prefixes ending with v',rolling),
-      P('Scan left to right, extending from v − 1, v or v + 1 into allowed v',arrayTransition('for (int i = 1; i < n; ++i)')),
-      P('At the first position, one prefix for each allowed value','for (int v = 1; v <= m; ++v) dp[v] = (a[0] == 0 || a[0] == v);'),
-      P('Sum all ending values after processing the last position',arrayAnswer)],
-    [P('dp[v] counts valid suffixes starting with v',rolling),
-      P('Scan right to left, extending from v − 1, v or v + 1 into allowed v',arrayTransition('for (int i = n - 2; i >= 0; --i)')),
-      P('At the last position, one suffix for each allowed value','for (int v = 1; v <= m; ++v) dp[v] = (a[n - 1] == 0 || a[n - 1] == v);'),
-      P('Sum all starting values after processing the first position',arrayAnswer)]
-  ]};
-  data.towers = {
-    input: 'int t;\ncin >> t;\nvector<int> query(t);\nfor (int &h : query) cin >> h;\nint H = *max_element(query.begin(), query.end());\n'+mod,
-    rows: [
-      [P('At height h count tops joined by one block, J[h], and tops split into two blocks, S[h]', 'vector<int> J(H + 1), S(H + 1);'),
-        P('Extend one row: J′ = 2J + S, and S′ = J + 4S', 'for (int h = 2; h <= H; ++h) {\n  J[h] = (2LL * J[h - 1] + S[h - 1]) % MOD;\n  S[h] = (J[h - 1] + 4LL * S[h - 1]) % MOD;\n}'),
-        P('One joined and one split tower at height 1', 'J[1] = S[1] = 1;'),
-        P('For each queried h, report J[h] + S[h]', 'for (int h : query) cout << (J[h] + S[h]) % MOD << "\\n";')],
-      [P('At height h track all towers T[h] and towers with a split top S[h]', 'vector<int> T(H + 1), S(H + 1);'),
-        P('Replace the joined count by T − S: T′ = 3T + 2S, and S′ = T + 3S', 'for (int h = 2; h <= H; ++h) {\n  T[h] = (3LL * T[h - 1] + 2LL * S[h - 1]) % MOD;\n  S[h] = (T[h - 1] + 3LL * S[h - 1]) % MOD;\n}'),
-        P('Two towers at height 1, one of them split', 'T[1] = 2;\nS[1] = 1;'),
-        P('For each queried h, report T[h]', 'for (int h : query) cout << T[h] << "\\n";')]
-    ]
-  };
-  const prompts = ['State space', 'Transitions', 'Base case', 'Final answer'];
-  const questions = ['What does one table entry mean?', 'How do smaller states determine it?', 'Which entries can we fill immediately?', 'Which entry or aggregate do we report?'];
-  function compile(id, picks) {
-    const spec = data[id];
-    if (picks.length !== 4 || picks.some((v) => v !== 0 && v !== 1)) return {error:'Choose an answer for each of the four prompts.'};
-    const fields = picks.map((row, col) => spec.rows[row][col]);
-    const schema = spec.rows[picks[0]];
-    const mismatches = fields.map((item,i) => item.label !== schema[i].label || item.code !== schema[i].code ? prompts[i].toLowerCase() : null).filter(Boolean);
-    if (mismatches.length) return {error:'The selected state uses the other '+mismatches.join(' and ')+'. Revisit those choices, or change the state definition.'};
-    const block = (part, index) => '// '+prompts[index]+': '+part.label+'\n'+part.code;
-    const body = ['ios::sync_with_stdio(false);\ncin.tie(nullptr);',spec.input,block(fields[0],0),block(fields[2],2),block(fields[1],1),block(fields[3],3)];
-    return {code:'#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n'+body.map(v=>v.split('\n').map(line=>'  '+line).join('\n')).join('\n\n')+'\n}\n'};
+  const booksInput = [
+    'int n, x;', 'cin >> n >> x;', 'vector<int> price(n), pages(n);',
+    'for (int &v : price) cin >> v;', 'for (int &v : pages) cin >> v;'
+  ].join('\n');
+  function booksVariant(exact) {
+    return {
+      fields:[
+        'dp[i:0..n,b:0..x]',
+        'dp[i,b] = max(dp[i-1,b], dp[i-1,b-price(i)] + pages(i))',
+        exact ? 'dp[0,b] = unreachable; dp[0,0] = 0' : 'dp[0,b] = 0',
+        exact ? 'maxBudget(dp[n,b])' : 'dp[n,x]'
+      ],
+      setup:'vector<long long> dp(x+1);',
+      seed:'for (int b = 0; b <= x; ++b) dp[b] = @R0;'+(exact ? '\ndp[0] = @R1;' : ''),
+      step:'for (int i = 1; i <= n; ++i) {\n  for (int b = x; b >= price[i-1]; --b) {\n    '+
+        (exact ? 'if (dp[b-price[i-1]] < 0) continue;\n    ' : '')+
+        'dp[b] = @R0;\n  }\n}',
+      output:'cout << (@R0) << "\\n";',
+      atoms:{'dp[i-1,b]':'dp[b]', 'dp[i-1,b-price(i)]':'dp[b-price[i-1]]',
+        'price(i)':'price[i-1]', 'pages(i)':'(long long)pages[i-1]', 'unreachable':'-1LL',
+        'dp[n,x]':'dp[x]', 'maxBudget(dp[n,b])':'(*max_element(dp.begin(), dp.end()))'}
+    };
   }
-  return {data, prompts, questions, compile};
-})();
-const dpStemSessions = new Map();
-function renderStem(id, root) {
-  const spec = DPStems.data[id];
-  if (!spec) throw new Error('Unknown DP stem: ' + id);
-  let session = dpStemSessions.get(id);
-  if (!session) {
-    let picks = [null, null, null, null];
-    try {
-      const saved = JSON.parse(localStorage.getItem('iitm.dp.stem.v1.' + id));
-      if (Array.isArray(saved) && saved.length === 4 && saved.every(x => x === 0 || x === 1 || x === null)) picks = saved;
-    } catch {}
-    session = {picks, program:null};
-    dpStemSessions.set(id,session);
+  const arrayInput = [
+    'int n, m;', 'cin >> n >> m;', 'vector<int> a(n);',
+    'for (int &v : a) cin >> v;', modInput
+  ].join('\n');
+  function arrayVariant(reverse) {
+    const neighborRow = reverse ? 'i+1' : 'i-1';
+    const seedRow = reverse ? 'n-1' : '0';
+    const outputRow = reverse ? '0' : 'n-1';
+    const left = 'dp['+neighborRow+',v-1]', same = 'dp['+neighborRow+',v]', right = 'dp['+neighborRow+',v+1]';
+    const scan = reverse ? 'for (int i = n-2; i >= 0; --i)' : 'for (int i = 1; i < n; ++i)';
+    return {
+      fields:['dp[i:0..n-1,v:1..m]', 'dp[i,v] = '+left+' + '+same+' + '+right,
+        'dp['+seedRow+',v] = allowed('+seedRow+',v)', 'sumValues(dp['+outputRow+',v])'],
+      setup:'vector<long long> dp(m+2, 0), next(m+2, 0);',
+      seed:'for (int v = 1; v <= m; ++v) dp[v] = @R0;',
+      step:scan+' {\n  fill(next.begin(), next.end(), 0);\n  for (int v = 1; v <= m; ++v) {'+
+        '\n    if (a[i] != 0 && a[i] != v) continue;\n    next[v] = (@R0) % MOD;\n  }\n  dp.swap(next);\n}',
+      output:'long long total = 0;\nfor (int v = 1; v <= m; ++v) total = (total + dp[v]) % MOD;\ncout << (@R0) << "\\n";',
+      atoms:{[left]:'dp[v-1]', [same]:'dp[v]', [right]:'dp[v+1]',
+        ['allowed('+seedRow+',v)']:'(a['+seedRow+'] == 0 || a['+seedRow+'] == v)',
+        ['sumValues(dp['+outputRow+',v])']:'total'}
+    };
   }
-  const save = () => { try {localStorage.setItem('iitm.dp.stem.v1.'+id, JSON.stringify(session.picks));} catch {} };
-  const create = (tag, cls, text) => {
-    const el=document.createElement(tag);
-    if (cls) el.className=cls;
-    if (text !== undefined) el.textContent=text;
-    return el;
-  };
-  const action = (label, cls, click) => {
-    const button=create('button',cls,label);
-    button.type='button'; button.addEventListener('click',click);
-    return button;
-  };
-  const draw = () => {
-    root.replaceChildren();
-    const panel=create('div','dp-stem');
-    root.append(panel);
-    if (session.program) {
-      const controls=create('div','ds-controls');
-      const back=action('Edit stem','ds-secondary',()=>{session.program=null; draw();});
-      const copy=action('Copy C++17','ds-primary',async()=>{
-        try {
-          await navigator.clipboard.writeText(session.program);
-          copy.textContent='Copied';
-        } catch {
-          const range=document.createRange();
-          range.selectNodeContents(code);
-          window.getSelection().removeAllRanges(); window.getSelection().addRange(range);
-          try {copy.textContent=document.execCommand('copy')?'Copied':'Code selected';} catch {copy.textContent='Code selected';}
-        }
-      });
-      const pre=create('pre','ds-code'); pre.tabIndex=0;
-      const code=create('code','',session.program); pre.append(code);
-      controls.append(back,copy); panel.append(controls,pre);
-      return;
+  const towerInput = [
+    'int t;', 'cin >> t;', 'vector<int> query(t);', 'for (int &v : query) cin >> v;',
+    'int H = *max_element(query.begin(), query.end());', modInput
+  ].join('\n');
+  function towerVariant(total) {
+    const first = total ? 'T' : 'J';
+    return {
+      fields:[first+'[h:1..H]; S[h:1..H]',
+        total ? 'T[h] = 3*T[h-1] + 2*S[h-1]; S[h] = T[h-1] + 3*S[h-1]' :
+          'J[h] = 2*J[h-1] + S[h-1]; S[h] = J[h-1] + 4*S[h-1]',
+        first+'[1] = '+(total?2:1)+'; S[1] = 1', total ? 'T[h]' : 'J[h] + S[h]'],
+      setup:'vector<long long> '+first+'(H+1), S(H+1);',
+      seed:first+'[1] = @R0;\nS[1] = @R1;',
+      step:'for (int h = 2; h <= H; ++h) {\n  '+first+'[h] = (@R0) % MOD;\n  S[h] = (@R1) % MOD;\n}',
+      output:'for (int h : query) cout << ((@R0) % MOD) << "\\n";',
+      atoms:{}
+    };
+  }
+  Object.assign(specs,{
+    grid:{
+      input:gridInput,
+      help:[
+        'Declare a table with two inclusive axes, r for the row and c for the column. Both coordinates run from 0 through n−1. Decide whether an entry counts paths to the cell or completions from it.',
+        'Write one equation for the open cell dp[r,c]. Refer to a neighboring cell as table[row,column]. The scaffold treats off-grid neighbors as zero, skips traps and the seeded corner, chooses a compatible traversal, and reduces counts modulo 10⁹+7.',
+        'Seed the corner where your traversal begins. Use open(row,column) as a numeric predicate: it evaluates to 1 for an open cell and 0 for a trap. The table starts filled with zeros.',
+        'Enter one table lookup. Use concrete corner indices, such as n−1, in place of the loop variables r and c. The result should count complete paths across the grid.'
+      ],variants:[gridVariant(false),gridVariant(true)]
+    },
+    books:{
+      input:booksInput,
+      help:[
+        'Use i for the number of books considered (0..n) and b for budget (0..x). Decide whether b means “at most b” or “exactly b”. Type the logical two-axis table; the generated program compresses it to one budget row.',
+        'Use max(skip,take). Write a lookup in the preceding book row as table[i-1,b]. price(i) and pages(i) refer to the ith book, numbered from 1. The scaffold checks affordability and scans b downward so a book is used at most once.',
+        'Use the budget variable b to assign the whole no-books row. For exact spend, unreachable is the sentinel for impossible entries. Use a semicolon to add the specific zero-spend exception after the full-row assignment.',
+        'For an at-most budget use a lookup with n and x. For an exact-spend table, maxBudget(table[n,b]) takes the maximum over b=0..x, which allows leaving money unspent.'
+      ],variants:[booksVariant(false),booksVariant(true)]
+    },
+    array:{
+      input:arrayInput,
+      help:[
+        'Declare axes i for array position (0..n−1) and v for a possible value (1..m). An entry counts prefixes ending at v or suffixes starting at v. The program stores only two adjacent position rows.',
+        'Use one equation for table[i,v]. The adjacent position is i−1 or i+1 according to your direction. Use v−1, v, v+1 in the value coordinate. The scaffold skips disallowed current entries, pads the value range with zeros, and takes the modulus.',
+        'Seed every permissible value at your starting position. Use allowed(position,v), which is 1 when the input there is unknown or already equals v, and 0 otherwise. Here v ranges from 1 to m.',
+        'Use sumValues(table[position,v]) to add the counts over all v in the final row of your traversal. The scaffold reduces the sum modulo 10⁹+7.'
+      ],variants:[arrayVariant(false),arrayVariant(true)]
+    },
+    towers:{
+      input:towerInput,
+      help:[
+        'Declare two one-dimensional tables separated by a semicolon. h is a height in 1..H, where H is the largest query. Track either joined-top and split-top towers (J,S), or all towers and split-top towers (T,S).',
+        'Write one equation per table, separated by a semicolon. Use h−1 for the previous row and explicit multiplication, for example 2*J[h-1]. The scaffold precomputes heights in increasing order and applies the modulus.',
+        'Give an assignment at height 1 for each table. Separate the assignments with a semicolon and use the same table names as in your state declaration.',
+        'Write an expression at the query height h, using the totals your states represent. The scaffold evaluates it once per input query and reduces it modulo 10⁹+7.'
+      ],variants:[towerVariant(false),towerVariant(true)]
     }
-    const grid=create('div','ds-grid');
-    const notices=create('div','ds-notice');
-    notices.setAttribute('role','status'); notices.setAttribute('aria-live','polite');
-    const inputs=[];
-    DPStems.prompts.forEach((name,i)=>{
-      const label=create('label','ds-field');
-      const title=create('span','ds-label',name);
-      const prompt=create('span','ds-question',DPStems.questions[i]);
-      const select=create('select','ds-select');
-      select.setAttribute('aria-label',name);
-      const blank=create('option','', 'Choose a formulation…');
-      blank.value=''; select.append(blank);
-      // Rotate the options across prompts so the class must inspect their meaning.
-      for (const idx of (i%2===0 ? [0,1]:[1,0])) {
-        const option=create('option','',spec.rows[idx][i].label);
-        option.value=String(idx); select.append(option);
+  });
+}
+  const normalize = source => source.replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/(?:←|:=|<-)/g,'=').replace(/Σ|∑/g,'sum');
+  const lines = source => normalize(source.replace(/\/\/[^\n]*/g,'')).split(/[;\n]/).map(s=>s.trim()).filter(Boolean);
+  function parseExpression(source, aliases={}) {
+    const pieces = source.match(/[A-Za-z_][A-Za-z_0-9]*|[0-9]+|\S/g)||[];
+    if (!pieces.length) throw Error('Enter an expression.');
+    if (pieces.length>150) throw Error('Use at most 150 symbols in one expression.');
+    let pos=0;
+    const peek=()=>pieces[pos];
+    function expect(token){ if(pieces[pos++]!==token)throw Error('Expected “'+token+'”. Check your brackets and commas.'); }
+    function args(end) {
+      const values=[expr(0)];
+      while(peek()===','){pos++;values.push(expr(0));}
+      expect(end);return values;
+    }
+    const precedence={'+':1,'-':1,'*':2,'%':2};
+    function expr(level){
+      const token=pieces[pos++]; let out;
+      if(token==='('){out=expr(0);expect(')');}
+      else if(token==='+'||token==='-'){const value=expr(3);out=token==='+'?value:{op:'neg',a:[value]};}
+      else if(/^\d+$/.test(token||'')){
+        if(Number(token)>1000000007)throw Error('This number is outside the supported range.');
+        out={op:'num',v:Number(token)};
+      } else if(/^[A-Za-z_][A-Za-z_0-9]*$/.test(token||'')){
+        const v=Object.hasOwn(aliases,token)?aliases[token]:token;
+        if(peek()==='('){pos++;out={op:'fun',v,a:args(')')};}
+        else if(peek()==='['){const a=[];while(peek()==='['){pos++;a.push(...args(']'));}out={op:'ref',v,a};}
+        else out={op:'sym',v};
+      } else throw Error('Expected a table, number or symbol near “'+(token??'end of input')+'”.');
+      while(Object.hasOwn(precedence,peek())&&precedence[peek()]>=level){
+        const op=pieces[pos++];out={op,a:[out,expr(precedence[op]+1)]};
       }
-      select.value=session.picks[i]===null ? '' : String(session.picks[i]);
-      const choice=create('span','ds-picker');
-      const summary=create('span','ds-choice',session.picks[i]===null?'Choose a formulation…':spec.rows[session.picks[i]][i].label);
-      summary.setAttribute('aria-hidden','true');
-      choice.append(summary,select);
-      select.addEventListener('change',()=>{
-        session.picks[i]=select.value===''?null:Number(select.value);
-        summary.textContent=session.picks[i]===null?'Choose a formulation…':spec.rows[session.picks[i]][i].label;
-        label.classList.toggle('ds-filled',session.picks[i]!==null);
-        notices.textContent=''; save();
+      return out;
+    }
+    const ast=expr(0);
+    if(pos!==pieces.length)throw Error('Unexpected “'+pieces[pos]+'”. Use * for multiplication and commas between indices.');
+    return ast;
+  }
+  function algebra(n) {
+    if(n.op==='num')return String(n.v);
+    if(n.op==='sym')return '$'+n.v;
+    if(n.op==='fun' && n.v==='min' && n.a.length===1){
+      // A constant may be added before or after minimizing over choices.
+      const inside=n.a[0];
+      if(inside.op==='+'||inside.op==='-'){
+        const [a,b]=inside.a;
+        if(b.op==='num') return algebra({op:inside.op,a:[{op:'fun',v:'min',a:[a]},b]});
+        if(inside.op==='+'&&a.op==='num') return algebra({op:'+',a:[a,{op:'fun',v:'min',a:[b]}]});
+      }
+    }
+    if(n.op==='ref'||n.op==='fun'){
+      const a=n.a.map(algebra);if(n.op==='fun'&&['min','max'].includes(n.v))a.sort();
+      return n.op+':'+n.v+'('+a.join(',')+')';
+    }
+    // Normalize linear combinations. Keep unrelated symbol products explicit.
+    function terms(x){
+      if(x.op==='num')return new Map([['',x.v]]);
+      if(x.op==='neg')return new Map([...terms(x.a[0])].map(([k,v])=>[k,-v]));
+      if(x.op==='+'||x.op==='-'){
+        const res=terms(x.a[0]); for(const [k,v] of terms(x.a[1]))res.set(k,(res.get(k)||0)+(x.op==='+'?v:-v)); return res;
+      }
+      if(x.op==='*'){
+        const a=terms(x.a[0]),b=terms(x.a[1]);
+        const left=a.size===1&&a.has(''),right=b.size===1&&b.has('');
+        if(left||right){const number=(left?a:b).get('');return new Map([...(left?b:a)].map(([k,v])=>[k,v*number]));}
+        return new Map([['product('+[algebra(x.a[0]),algebra(x.a[1])].sort().join(',')+')',1]]);
+      }
+      if(x.op==='%')return new Map([['mod('+x.a.map(algebra).join(',')+')',1]]);
+      return new Map([[algebra(x),1]]);
+    }
+    const t=[...terms(n)].filter(([,v])=>v!==0).sort(([a],[b])=>a.localeCompare(b));
+    if(!t.length)return '0';
+    if(t.length===1){const [k,v]=t[0];if(!k)return String(v);if(v===1)return k;}
+    return 'lin('+t.map(([k,v])=>v+'@'+k).join('|')+')';
+  }
+  function tables(source){
+    const decl=lines(source).map(s=>{
+      const match=s.match(/^([a-zA-Z][a-zA-Z_0-9]*)\s*\[([\s\S]+)\]$/);
+      if(!match)throw Error('Declare a table as name[index:low..high]. Use commas for multiple axes.');
+      const axes=match[2].replace(/\]\s*\[/g,',').split(',').map(axis=>{
+        const m=axis.trim().match(/^([a-zA-Z][a-zA-Z_0-9]*)\s*[:=]\s*(.+?)\s*\.\.\s*(.+)$/);
+        if(!m)throw Error('Each axis needs a name and inclusive bounds, for example t:0..N.');
+        return {name:m[1],low:algebra(parseExpression(m[2])),high:algebra(parseExpression(m[3]))};
       });
-      label.classList.toggle('ds-filled',session.picks[i]!==null);
-      inputs.push(select); label.append(title,prompt,choice); grid.append(label);
+      return {name:match[1],axes};
+    });if(!decl.length)throw Error('Declare at least one table.');return decl;
+  }
+  function stateBindings(raw,canonical){
+    const actual=tables(raw), expected=tables(canonical);
+    if(actual.length!==expected.length)throw Error('This model uses '+expected.length+' table'+(expected.length>1?'s. Separate them with a semicolon.':'.'));
+    const aliases=Object.create(null), rename=Object.create(null);
+    const reserved=new Set(['int','long','return','const','vector','auto','min','max','sum','main','cout','cin','std','true','false','unreachable','orMinusOne','pages','price','allowed','open','maxBudget','sumValues','MOD','INF','digit','coin','n','m','x','H']);
+    const bind=(from,to)=>{
+      if(Object.hasOwn(aliases,from)&&aliases[from]!==to)throw Error('Use distinct names for tables and axes.');
+      if(reserved.has(from)&&from!==to)throw Error('“'+from+'” is already an input or reserved symbol. Choose another name.');
+      aliases[from]=to;
+    };
+    actual.forEach((tab,i)=>{
+      const target=expected[i];bind(tab.name,target.name);if(tab.name!==target.name)rename[target.name]='table_'+tab.name;
+      if(tab.axes.length!==target.axes.length)throw Error('Declare '+target.axes.length+' axis/axes for '+tab.name+'.');
+      tab.axes.forEach((axis,j)=>{
+        const b=target.axes[j];bind(axis.name,b.name);
+        if(axis.low!==b.low||axis.high!==b.high)throw Error('Check both inclusive bounds of axis '+axis.name+'. '+(target.axes.length===1?'This table must cover every reachable index.':'Check the position of this axis too.'));
+      });
+    });return {aliases,rename};
+  }
+  function equations(source,field,aliases){
+    if(field===3){const v=lines(source);if(v.length!==1)throw Error('Write one final expression, optionally starting with return.');return [{right:parseExpression(v[0].replace(/^return\s+/,''),aliases)}];}
+    return lines(source).map(s=>{
+      const match=s.match(/^([^=]+?)(\+=|=)([^=]+)$/);
+      if(!match)throw Error('Write a table assignment with = (or +=). Separate multiple assignments with semicolons.');
+      const left=parseExpression(match[1],aliases);
+      if(left.op!=='ref')throw Error('The left-hand side must be an indexed table entry.');
+      const rhs=parseExpression(match[3],aliases);
+      return {left,right:match[2]==='+='?{op:'+',a:[left,rhs]}:rhs};
     });
-    const buttons=create('div','ds-controls');
-    buttons.append(
-      action('Generate C++17','ds-primary',()=>{
-        const result=DPStems.compile(id,session.picks);
-        if (result.error) {notices.textContent=result.error; const i=session.picks.indexOf(null); if(i>=0) inputs[i].focus();return;}
-        session.program=result.code; draw(); root.querySelector('button')?.focus();
-      }),
-      action('Fill worked example','ds-secondary',()=>{session.picks=[0,0,0,0]; save(); draw();}),
-      action('Clear','ds-quiet',()=>{session.picks=[null,null,null,null]; save(); draw();})
-    );
-    panel.append(grid,buttons,notices);
-  };
-  draw();
+  }
+  const children=n=>n.a||[];
+  function symbolsAllowed(node,known) {
+    if(node.op==='num')return node.v<=32;
+    if(node.op==='sym')return known.has(algebra(node));
+    if(node.op==='ref'||node.op==='fun'){
+      if(node.op==='fun'&&node.v==='min'&&node.a.length===1) {
+        if(!known.has('unary-min'))return false;
+      } else if(!known.has(algebra(node)))return false;
+      // The equality check above ensures the access or function is authorized;
+      // check its indices as well to prevent unknown terms cancelling inside them.
+    }
+    return children(node).every(a=>symbolsAllowed(a,known));
+  }
+  function collect(n,set){set.add(algebra(n));if(n.op==='fun'&&n.v==='min'&&n.a.length===1)set.add('unary-min');for(const a of children(n))collect(a,set);}
+  function symbolNames(n,out){if(['fun','ref','sym'].includes(n.op))out.add(n.v);for(const a of children(n))symbolNames(a,out);}
+  function arithmeticWeight(n){
+    if(n.op==='num')return Math.max(1,n.v);
+    if(n.op==='*')return arithmeticWeight(n.a[0])*arithmeticWeight(n.a[1]);
+    if(n.op==='+'||n.op==='-')return arithmeticWeight(n.a[0])+arithmeticWeight(n.a[1]);
+    return Math.max(1,...children(n).map(arithmeticWeight));
+  }
+  function lookupVariant(spec,variant,raw) {
+    const errors=['','','',''];let bindings={aliases:{},rename:{}};
+    try{bindings=stateBindings(raw[0],variant.fields[0]);}catch(e){errors[0]=e.message;}
+    const captured=[null]; const modCount=spec.input.includes('MOD');
+    for(let field=1;field<=3;field++){
+      try{
+        const expected=equations(variant.fields[field],field,{}), typed=equations(raw[field],field,bindings.aliases);
+        if(typed.length!==expected.length)throw Error('Enter '+expected.length+' '+(field===3?'expression':expected.length===1?'assignment':'assignments')+'.');
+        const recognized=new Set(),names=new Set();
+        for(const e of expected){for(const n of [e.left,e.right].filter(Boolean)){collect(n,recognized);symbolNames(n,names);}}
+        const used=new Set();for(const e of typed)for(const n of [e.left,e.right].filter(Boolean))symbolNames(n,used);
+        const unknown=[...used].filter(s=>!names.has(s)&&!(modCount&&s==='MOD'));
+        if(unknown.length)throw Error('“'+unknown[0]+'” is not used in this formulation. Available symbols here: '+[...names].map(w=>Object.keys(bindings.aliases).find(k=>bindings.aliases[k]===w)||w).join(', ')+'.');
+        const consumed=new Set();
+        captured[field]=expected.map(ref=>{
+          const index=typed.findIndex((q,i)=>!consumed.has(i)&&(!ref.left||algebra(q.left)===algebra(ref.left)));
+          if(index<0)throw Error('Check the table and indices on the left of each assignment. '+(field===2?'Use the boundary for your chosen traversal.':'Use the state that this step updates.'));
+          const q=typed[index];consumed.add(index);
+          let right=q.right;
+          if(modCount&&right.op==='%'&&right.a[1].op==='sym'&&right.a[1].v==='MOD')right=right.a[0];
+          if(algebra(right)!==algebra(ref.right))throw Error(field===1?'Check which prior states contribute, their weights, and the operation that combines them.':field===2?'Check the seed value and its boundary condition.':'Check which endpoint or aggregate gives the requested result.');
+          if(!symbolsAllowed(right,recognized)||q.left&&!symbolsAllowed(q.left,recognized))throw Error('Use the documented symbols and relevant table accesses. Remove unused or cancelling terms.');
+          if(arithmeticWeight(right)>256 || q.left&&arithmeticWeight(q.left)>256)throw Error('Simplify the arithmetic before generating code; large cancelling factors can overflow the integer table.');
+          return right;
+        });
+      }catch(e){errors[field]=e.message;}
+    }
+    return {errors,captured,bindings,variant,score:errors.filter(e=>!e).length};
+  }
+  function cpp(node,atoms,reductions,outer=true) {
+    const key=algebra(node);
+    if(Object.hasOwn(atoms,key))return atoms[key];
+    if(node.op==='num')return node.v+'LL';
+    if(node.op==='sym')return node.v;
+    if(node.op==='ref')return node.v+node.a.map(a=>'['+cpp(a,atoms,[],false)+']').join('');
+    if(node.op==='fun'){
+      if(node.a.length===1&&reductions.includes(node.v))return cpp(node.a[0],atoms,[],false);
+      if(!['min','max'].includes(node.v)||node.a.length!==2)throw Error('The compiler needs a supported aggregate or helper.');
+      return node.v+'('+node.a.map(a=>cpp(a,atoms,reductions,false)).join(', ')+')';
+    }
+    if(node.op==='neg')return '(-'+cpp(node.a[0],atoms,[],false)+')';
+    return '('+cpp(node.a[0],atoms,reductions,false)+' '+node.op+' '+cpp(node.a[1],atoms,reductions,false)+')';
+  }
+  function compile(id,raw){
+    const spec=specs[id];if(!spec)throw Error('Unknown stem.');
+    if(!Array.isArray(raw)||raw.length!==4||raw.some(v=>typeof v!=='string'))return {error:'Enter four text responses.',errors:prompts.map(p=>'Enter '+p.toLowerCase()+'.')};
+    if(raw.some(v=>v.length>2400)){const errors=raw.map(v=>v.length>2400?'Keep each response below 2,400 characters.':'');return {error:errors.find(Boolean),errors};}
+    const matches=spec.variants.map(v=>lookupVariant(spec,v,raw)).sort((a,b)=>b.score-a.score);
+    const best=matches[0];
+    for(let i=0;i<4;i++)if(!raw[i].trim())best.errors[i]='Enter your '+prompts[i].toLowerCase()+'.';
+    if(best.errors.some(Boolean))return {error:best.errors.find(Boolean),errors:best.errors};
+    try{
+      const {variant:v,bindings,captured}=best;
+      const atoms=Object.create(null);for(const [k,value] of Object.entries(v.atoms||{}))atoms[algebra(parseExpression(k))]=value;
+      const insert=(template,f)=>template.replace(/@R(\d+)/g,(_,index)=>cpp(captured[f][+index],atoms,f===1?v.reductions||[]:[]));
+      const comment=raw[0].split('\n').map(x=>x.split('//').slice(1).join('//').trim()).filter(Boolean).join(' ').replace(/[^\p{Letter}\p{Number}\p{Punctuation}\p{Space_Separator}\p{Math_Symbol}]/gu,' ').replace(/\\/g,'/').slice(0,500);
+      const stateNote=raw[0].split('\n').map(x=>x.split('//')[0].trim()).filter(Boolean).join(' ');
+      const body=['ios::sync_with_stdio(false);\ncin.tie(nullptr);',spec.input,'// State space: '+stateNote+(comment?'\n// Meaning: '+comment:'')+'\n'+v.setup,'// Base case\n'+insert(v.seed,2),'// Transitions\n'+insert(v.step,1),'// Final answer\n'+insert(v.output,3)];
+      let source=body.map(b=>b.split('\n').map(s=>'  '+s).join('\n')).join('\n\n');
+      source=source.split('\n').map(line=>line.trimStart().startsWith('//')?line:line.replace(/\b[A-Za-z_]\w*\b/g,w=>Object.hasOwn(bindings.rename,w)?bindings.rename[w]:w)).join('\n');
+      return {code:'#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n'+source+'\n}\n',errors:['','','','']};
+    }catch(e){return {error:e.message,errors:['',e.message,'','']};}
+  }
+  return {specs,prompts,questions,notation,compile};
+})();
+const dpStemSessions=new Map();
+function renderStem(id,root){
+  const {prompts,questions,notation,specs}=DPStems, spec=specs[id];
+  if(!spec)throw Error('Unknown stem '+id);
+  const key='iitm.dp.stem.text.v2.'+id;
+  let session=dpStemSessions.get(id);
+  if(!session){
+    let values=['','','',''];
+    try{
+      const old=JSON.parse(localStorage.getItem('iitm.dp.stem.v1.'+id));
+      if(Array.isArray(old)&&old.length===4)values=old.map((pick,i)=>pick===0||pick===1?spec.variants[pick].fields[i]:'');
+      const typed=JSON.parse(localStorage.getItem(key));
+      if(Array.isArray(typed)&&typed.length===4&&typed.every(s=>typeof s==='string'))values=typed;
+    }catch{}
+    session={values,program:null};dpStemSessions.set(id,session);
+  }
+  const save=()=>{try{localStorage.setItem(key,JSON.stringify(session.values));}catch{}};
+  const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
+  const action=(label,cls,handler)=>{const button=make('button',cls,label);button.type='button';button.addEventListener('click',handler);return button;};
+  function draw(){
+    root.replaceChildren();
+    const panel=make('div','dp-stem'),controls=make('div','ds-controls');
+    root.append(panel);
+    if(session.program){
+      const pre=make('pre','ds-code'),code=make('code','',session.program);pre.tabIndex=0;pre.append(code);
+      const copy=action('Copy C++17','ds-primary',async()=>{
+        try{await navigator.clipboard.writeText(session.program);copy.textContent='Copied';}
+        catch{const range=document.createRange();range.selectNodeContents(code);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);try{copy.textContent=document.execCommand('copy')?'Copied':'Code selected';}catch{copy.textContent='Code selected';}}
+      });
+      controls.append(action('Edit stem','ds-secondary',()=>{session.program=null;draw();root.querySelector('textarea')?.focus();}),copy);
+      panel.append(controls,pre);return;
+    }
+    const grid=make('div','ds-grid'), fields=[],messages=[],touched=new Set();
+    const notice=make('div','ds-notice');notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');
+    function validate(showAll=false){
+      const result=DPStems.compile(id,session.values);
+      fields.forEach((el,i)=>{
+        const error=(showAll||touched.has(i))?(result.errors?.[i]||''):'';
+        el.setAttribute('aria-invalid',error?'true':'false');messages[i].textContent=error;
+      });return result;
+    }
+    const guideKeys=['state','transition','base','output'];
+    const placeholders=['table[index:low..high] // meaning of an entry','table[index] = expression','table[boundary] = value','table[target] or an aggregate'];
+    const syntaxExamples=['Example format: distance[k:0..N] // best cost at position k','Example format: score[k] = max(score[k-1], 2*score[k-2]). Use the symbols for this problem below.','Example format: distance[0] = 0. For more than one seed, write each assignment on its own line.','Example format: return distance[N]. A return prefix is optional.'];
+    prompts.forEach((name,i)=>{
+      const card=make('div','ds-field'),label=make('label','ds-label',name),intro=make('p','ds-question',questions[i]);
+      const box=make('textarea','ds-input');
+      const uid='ws-dp-'+id+'-'+i;box.id=uid;label.htmlFor=uid;box.setAttribute('aria-label',name);
+      box.rows=2;box.maxLength=2400;box.spellcheck=false;box.autocapitalize='off';box.setAttribute('autocorrect','off');box.setAttribute('autocomplete','off');
+      box.placeholder=placeholders[i];box.value=session.values[i];
+      const error=make('span','ds-error');error.id=uid+'-error';intro.id=uid+'-question';box.setAttribute('aria-describedby',intro.id+' '+error.id);
+      const guide=make('details','ds-guide'),summary=make('summary','','Notation and hints');
+      const guideBody=make('div','ds-guide-body');guideBody.append(make('p','',notation[guideKeys[i]]),make('p','ds-format-example',syntaxExamples[i]),make('p','',spec.help[i]));
+      if(i===0)guideBody.append(make('p','','After //, describe in your own words what the table entry means. The program includes your explanation as a comment.'));
+      guide.append(summary,guideBody);
+      fields.push(box);messages.push(error);
+      box.addEventListener('input',()=>{session.values[i]=box.value;save();notice.textContent='';if(touched.size)validate();});
+      box.addEventListener('blur',()=>{if(box.value.trim()){touched.add(i); validate();}});
+      card.append(label,intro,box,error,guide);grid.append(card);
+    });
+    function worked(index){session.values=spec.variants[index].fields.slice();save();draw();}
+    controls.append(action('Generate C++17','ds-primary',()=>{
+      const result=validate(true);
+      if(result.error){
+        fields.forEach((_,i)=>touched.add(i));const bad=result.errors.findIndex(Boolean);notice.textContent='Check '+prompts[bad].toLowerCase()+'. '+result.errors[bad];fields[bad].focus();return;
+      }
+      session.program=result.code;draw();root.querySelector('button')?.focus();
+    }),action('Fill worked example','ds-secondary',()=>worked(0)),action('Alternate example','ds-secondary',()=>worked(1)),action('Clear','ds-quiet',()=>{session.values=['','','',''];save();draw();}));
+    panel.append(grid,controls,notice);
+  }draw();
 }
 
 </script><script>
@@ -1488,6 +1920,7 @@ function renderBoard(id, root) {
   const surface = board.querySelector('.dp-board-surface');
   const canvas = board.querySelector('canvas');
   const ctx = canvas.getContext('2d');
+  const toolbar = board.querySelector('.dp-board-toolbar');
   const editor = board.querySelector('.dp-board-editor');
   const textarea = editor.querySelector('textarea');
   const hint = board.querySelector('.dp-board-hint');
@@ -1496,6 +1929,13 @@ function renderBoard(id, root) {
   let current = null;
   let activePointer = null;
   let activeTool = '';
+  let strokeStarted = 0;
+  let bounds;
+  let toolbarTap = null;
+  const toolbarTouches = new Set();
+  let dirty = false;
+  let saveTimer = 0;
+
   let fingerDrawing = false;
   let pendingNoteTouch = null;
   let blockedTouchGesture = false;
@@ -1510,6 +1950,14 @@ function renderBoard(id, root) {
     erase: 'Erase with Apple Pencil or a mouse.',
     type: 'Tap the board where you want the note to begin.'
   };
+  const undoButton = toolbar.querySelector('[data-action="undo"]');
+  const redoButton = toolbar.querySelector('[data-action="redo"]');
+  const clearButton = toolbar.querySelector('[data-action="clear"]');
+  function updateHistoryButtons() {
+    undoButton.disabled = cursor === 0;
+    redoButton.disabled = cursor === history.length;
+    clearButton.disabled = cursor === 0 || history[cursor - 1]?.kind === 'clear';
+  }
   function updateToolbar() {
     for (const button of board.querySelectorAll('[data-mode]')) {
       button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
@@ -1518,9 +1966,7 @@ function renderBoard(id, root) {
       button.style.setProperty('--board-ink', button.dataset.ink);
       button.setAttribute('aria-pressed', String(button.dataset.ink === ink));
     }
-    board.querySelector('[data-action="undo"]').disabled = cursor === 0;
-    board.querySelector('[data-action="redo"]').disabled = cursor === history.length;
-    board.querySelector('[data-action="clear"]').disabled = cursor === 0 || history[cursor - 1]?.kind === 'clear';
+    updateHistoryButtons();
     const fingerButton = board.querySelector('[data-action="finger"]');
     fingerButton.setAttribute('aria-pressed', String(fingerDrawing));
     fingerButton.textContent = fingerDrawing ? 'Finger drawing on' : 'Finger drawing off';
@@ -1530,11 +1976,22 @@ function renderBoard(id, root) {
       : hintForMode[mode] + ' Palm contacts are ignored.';
     hint.textContent = inputHint + (storageAvailable ? '' : ' Browser storage is unavailable.');
   }
-  function save() {
+  function flush() {
+    clearTimeout(saveTimer);
+    if (!dirty) return;
+    const wasAvailable = storageAvailable;
     try {
       localStorage.setItem(storageKey, JSON.stringify({history, cursor}));
       storageAvailable = true;
+      dirty = false;
     } catch (_) { storageAvailable = false; }
+    if (wasAvailable !== storageAvailable) updateToolbar();
+  }
+  function save() {
+    dirty = true;
+    clearTimeout(saveTimer);
+    // Keep the synchronous storage write out of a rapid sequence of pen strokes.
+    saveTimer = setTimeout(() => { if (!current) flush(); }, 240);
   }
   function wrappedLines(note) {
     const max = Math.max(130, pageWidth - note.x - 16);
@@ -1592,6 +2049,7 @@ function renderBoard(id, root) {
   function repaint() {
     const r = canvas.getBoundingClientRect();
     if (!r.width || !r.height) return;
+    bounds = r;
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2.5);
     const w = Math.round(r.width * pixelRatio);
     const h = Math.round(r.height * pixelRatio);
@@ -1608,7 +2066,7 @@ function renderBoard(id, root) {
     history.splice(cursor, history.length - cursor, action);
     cursor = history.length;
     save();
-    updateToolbar();
+    updateHistoryButtons();
   }
   function closeEditor(keep) {
     if (!noteAnchor) return;
@@ -1620,8 +2078,7 @@ function renderBoard(id, root) {
     noteAnchor = null;
     editor.hidden = true;
   }
-  function point(event) {
-    const r = canvas.getBoundingClientRect();
+  function point(event, r) {
     return [
       Math.round(Math.max(0, Math.min(1,(event.clientX-r.left)/r.width))*pageWidth),
       Math.round(Math.max(0, Math.min(1,(event.clientY-r.top)/r.height))*pageHeight),
@@ -1645,13 +2102,13 @@ function renderBoard(id, root) {
     activePointer = null;
     activeTool = '';
     if (keep) commit(stroke);
-    else repaint();
+    else { repaint(); if (dirty) save(); }
   }
-  function capture(id) {
-    try { canvas.setPointerCapture?.(id); } catch (_) { /* Capture may already have ended. */ }
+  function capture(id, target=canvas) {
+    try { target.setPointerCapture?.(id); } catch (_) { /* Capture may already have ended. */ }
   }
   function ownsStroke(event) {
-    return current && activePointer === event.pointerId && activeTool === event.pointerType;
+    return current && activePointer === event.pointerId && activeTool === event.pointerType && event.timeStamp >= strokeStarted;
   }
   function markDirect(event) {
     if (event.pointerType === 'pen' || event.pointerType === 'touch') {
@@ -1661,14 +2118,16 @@ function renderBoard(id, root) {
   }
   canvas.addEventListener('pointerdown', event => {
     const tool = event.pointerType;
-    if (!['pen','mouse','touch'].includes(tool) || event.button !== 0) return;
+    if (!['pen','mouse','touch'].includes(tool) || (event.button !== 0 && tool !== 'pen')) return;
     event.preventDefault();
     event.stopPropagation();
     markDirect(event);
+    if (toolbarTap) toolbarTap.invalid = true;
+    bounds = canvas.getBoundingClientRect();
     if (tool === 'touch') {
       touchIds.add(event.pointerId);
       capture(event.pointerId);
-      if (touchIds.size > 1 || activeTool === 'pen' || (mode !== 'type' && performance.now() - lastPenAt < compatibilityDelay)) {
+      if (touchIds.size > 1 || toolbarTouches.size || activeTool === 'pen' || (mode !== 'type' && performance.now() - lastPenAt < compatibilityDelay)) {
         blockedTouchGesture = true;
       }
       if (blockedTouchGesture) {
@@ -1677,58 +2136,122 @@ function renderBoard(id, root) {
         return;
       }
       if (mode === 'type') {
-        pendingNoteTouch = {id:event.pointerId, x:event.clientX, y:event.clientY, point:point(event)};
+        pendingNoteTouch = {id:event.pointerId, x:event.clientX, y:event.clientY, point:point(event,bounds)};
         return;
       }
       if (!fingerDrawing) return;
     } else if (tool === 'mouse') {
       if (event.sourceCapabilities?.firesTouchEvents || touchIds.size || performance.now() - lastDirectAt < compatibilityDelay) return;
     } else {
-      // A pen owns the surface until that same pen ends its stroke.
+      // Safari may start a fresh Pencil contact after losing the previous up.
+      // That previous visible pen mark is complete, even if the ID is reused.
       pendingNoteTouch = null;
       if (touchIds.size) blockedTouchGesture = true;
-      if (activeTool === 'touch') finishStroke(false);
+      if (current) finishStroke(activeTool !== 'touch');
     }
     if (activePointer !== null) return;
-    const p = point(event);
+    const p = point(event,bounds);
     if (mode === 'type') { openEditor(p); return; }
     closeEditor(true);
+    strokeStarted = event.timeStamp;
     activePointer = event.pointerId;
     activeTool = tool;
     capture(event.pointerId);
     current = {kind:mode, ink, points:[p]};
     draw(current);
   }, {passive:false});
-  canvas.addEventListener('pointermove', event => {
-    markDirect(event);
-    if (event.pointerType === 'touch' && pendingNoteTouch?.id === event.pointerId &&
-        Math.hypot(event.clientX - pendingNoteTouch.x, event.clientY - pendingNoteTouch.y) > 12) {
-      pendingNoteTouch = null;
-    }
-    if (!ownsStroke(event)) return;
-    event.preventDefault();
-    const batch = event.getCoalescedEvents?.() || [];
-    const samples = batch.length ? batch : [event];
+  function appendSamples(event, isUp=false) {
     const tail = current.points[current.points.length-1];
-    const points = samples.map(point);
-    current.points.push(...points);
-    draw({kind:current.kind, ink:current.ink, points:[tail,...points]});
-  }, {passive:false});
+    const added = [];
+    let batch;
+    try { batch = event.getCoalescedEvents?.(); } catch (_) {}
+    // Some Safari deliveries contain only the coalesced samples that preceded the event.
+    for (const sample of [...(batch || []), event]) {
+      const p = point(sample,bounds);
+      const previous = added[added.length-1] || tail;
+      if (previous[0] === p[0] && previous[1] === p[1]) continue;
+      if (isUp && !sample.pressure) p[2] = previous[2];
+      added.push(p);
+    }
+    if (!added.length) return;
+    current.points.push(...added);
+    draw({kind:current.kind, ink:current.ink, points:[tail,...added]});
+  }
+  function sameTap(event) {
+    return toolbarTap && event.pointerId === toolbarTap.id && event.pointerType === toolbarTap.tool;
+  }
+  function move(event) {
+    if (sameTap(event) && Math.hypot(event.clientX-toolbarTap.x,event.clientY-toolbarTap.y)>12) toolbarTap.invalid=true;
+    if (event.pointerType === 'touch' && pendingNoteTouch?.id === event.pointerId &&
+        Math.hypot(event.clientX - pendingNoteTouch.x, event.clientY - pendingNoteTouch.y) > 12) pendingNoteTouch = null;
+    if (!ownsStroke(event)) return;
+    // A hovering Pencil reports no pressed buttons and no pressure. This also
+    // recovers a missing pointerup before its hover trail can connect two marks.
+    if (activeTool === 'pen' && event.buttons === 0 && event.pressure === 0) {
+      finishStroke(true);
+      return;
+    }
+    if (event.cancelable) event.preventDefault();
+    appendSamples(event);
+  }
   function end(event) {
-    markDirect(event);
+    if (ownsStroke(event)) {
+      markDirect(event);
+      if (event.type === 'pointerup') appendSamples(event,true);
+      finishStroke(event.type === 'pointerup' || activeTool === 'pen');
+    }
     if (event.pointerType === 'touch') {
+      if (touchIds.has(event.pointerId) || toolbarTouches.has(event.pointerId)) markDirect(event);
       if (pendingNoteTouch?.id === event.pointerId) {
         if (event.type === 'pointerup' && mode === 'type' && !blockedTouchGesture) openEditor(pendingNoteTouch.point);
         pendingNoteTouch = null;
       }
       touchIds.delete(event.pointerId);
+      toolbarTouches.delete(event.pointerId);
       if (!touchIds.size) blockedTouchGesture = false;
     }
-    if (ownsStroke(event)) finishStroke(event.type === 'pointerup');
+    if (sameTap(event)) {
+      const tap = toolbarTap;
+      toolbarTap = null;
+      const hit = document.elementFromPoint(event.clientX,event.clientY)?.closest('button');
+      if (event.type === 'pointerup' && !tap.invalid && !tap.button.disabled && hit === tap.button &&
+          performance.now()-tap.started < 650) tap.button.click();
+    }
   }
-  canvas.addEventListener('pointerup', end);
-  canvas.addEventListener('pointercancel', end);
-  canvas.addEventListener('lostpointercapture', end);
+  // Capture loss can belong to an earlier stroke with the same Apple Pencil ID.
+  // Window listeners continue the current stroke across canvas and toolbar edges.
+  window.addEventListener('pointermove',move,{capture:true,passive:false});
+  window.addEventListener('pointerup',end,true);
+  window.addEventListener('pointercancel',end,true);
+  toolbar.addEventListener('pointerdown', event => {
+    const button = event.target.closest('button');
+    const tool = event.pointerType;
+    if (tool === 'touch') toolbarTouches.add(event.pointerId);
+    if (toolbarTap) {
+      toolbarTap.invalid = true;
+      if (tool !== 'pen') return;
+    }
+    if (tool === 'pen' && current) finishStroke(activeTool !== 'touch');
+    if (!button || button.disabled || current || event.button !== 0) return;
+    if (tool === 'touch' && (toolbarTouches.size > 1 || touchIds.size)) return;
+    if (tool === 'mouse' && (event.sourceCapabilities?.firesTouchEvents || performance.now()-lastDirectAt<compatibilityDelay)) return;
+    toolbarTap = {button,tool,id:event.pointerId,x:event.clientX,y:event.clientY,started:performance.now(),invalid:false};
+    if (tool !== 'mouse') event.preventDefault();
+    capture(event.pointerId,button);
+  }, {capture:true,passive:false});
+  toolbar.addEventListener('click',event=>{
+    // Pointer actions run once, after a short tap that began and ended on the
+    // same enabled control. Native keyboard and assistive clicks use detail 0.
+    if (event.detail > 0 || event.pointerType) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  },true);
+  function blockSelection(event) {
+    if (!event.target.closest('textarea,input,[contenteditable="true"]')) event.preventDefault();
+  }
+  board.addEventListener('selectstart',blockSelection);
+  board.addEventListener('contextmenu',blockSelection);
   board.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
@@ -1776,14 +2299,33 @@ function renderBoard(id, root) {
   for (const eventName of ['touchstart','touchmove','touchend','pointerdown','pointerup']) {
     surface.addEventListener(eventName, event => event.stopPropagation(), {passive:true});
   }
+  function interruptContacts() {
+    finishStroke(activeTool !== 'touch');
+    toolbarTap = null;
+    pendingNoteTouch = null;
+    touchIds.clear();
+    toolbarTouches.clear();
+    blockedTouchGesture = false;
+  }
+  function visibility() {
+    if (document.hidden) { interruptContacts(); flush(); }
+  }
+  window.addEventListener('blur',interruptContacts);
+  document.addEventListener('visibilitychange',visibility);
   const observer = new ResizeObserver(repaint);
   observer.observe(canvas);
   updateToolbar();
   repaint();
   const cleanup = () => {
     closeEditor(true);
-    finishStroke(activeTool !== 'touch');
+    interruptContacts();
+    flush();
     observer.disconnect();
+    window.removeEventListener('pointermove',move,true);
+    window.removeEventListener('pointerup',end,true);
+    window.removeEventListener('pointercancel',end,true);
+    window.removeEventListener('blur',interruptContacts);
+    document.removeEventListener('visibilitychange',visibility);
     if (root._dpBoardCleanup === cleanup) delete root._dpBoardCleanup;
   };
   root._dpBoardCleanup = cleanup;
@@ -1861,6 +2403,7 @@ function renderBoard(id, root) {
   full.onclick=async()=>{try {if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen();} catch {full.hidden=true;}};
   document.addEventListener('fullscreenchange',screenChange);
   document.addEventListener('keydown',e=>{
+    if (e.defaultPrevented || document.querySelector('dialog[open]')) return;
     if (!contents.hidden) {
       if (e.key==='Escape') {e.preventDefault();closeMenu();}
       if (e.key==='Tab') {
@@ -1872,7 +2415,7 @@ function renderBoard(id, root) {
       return;
     }
     if (e.altKey || e.metaKey || e.ctrlKey || e.target.closest('input,textarea,select,[contenteditable="true"],pre')) return;
-    if (e.key===' ' && e.target.closest('button,a')) return;
+    if (e.key===' ' && e.target.closest('button,a,summary')) return;
     if (['ArrowRight','PageDown',' '].includes(e.key)) {e.preventDefault();go(index+1);}
     else if (['ArrowLeft','PageUp'].includes(e.key)) {e.preventDefault();go(index-1);}
     else if (e.key==='Home') {e.preventDefault();go(0);}
