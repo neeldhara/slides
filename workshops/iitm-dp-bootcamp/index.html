@@ -152,6 +152,10 @@
 .dp-board,.dp-board .dp-board-toolbar,.dp-board .dp-board-toolbar *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .dp-board .dp-board-toolbar button{touch-action:manipulation}
 .dp-board .dp-board-editor textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+.dp-board .dp-board-surface{touch-action:none;overscroll-behavior:contain}
+.dp-board .dp-board-canvas{z-index:0;pointer-events:auto;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none}
+.dp-board .dp-board-editor{pointer-events:auto}
 :root {
   --paper:#f8f7ef; --card:#fffef8; --ink:#192e28; --forest:#194c3d;
   --muted:#54665c; --copper:#a54e25; --hair:#ced3c7;
@@ -160,6 +164,22 @@
   --body:"DM Sans","Avenir Next",system-ui,sans-serif;
 }
 * { box-sizing:border-box; }
+/* Browsers can start a text selection in the title, padding or fixed footer
+   while the Pencil is on the board. Turn off selection across that entire
+   view. Keep normal selection in text editors and on every other slide. */
+html.board-active, html.board-active body, html.board-active body * {
+  -webkit-user-select:none !important; user-select:none !important;
+  -webkit-touch-callout:none !important; -webkit-user-drag:none;
+}
+html.board-active body :is(textarea,input,[contenteditable]:not([contenteditable="false"])),
+html.board-active body [contenteditable="true"] * {
+  -webkit-user-select:text !important; user-select:text !important;
+  -webkit-touch-callout:default !important;
+}
+html.board-active .dp-board-surface:not([data-mode="type"]),
+html.board-active .dp-board-canvas, html.board-active .dp-board-toolbar {
+  touch-action:none;
+}
 html,body { width:100%; height:100%; margin:0; }
 body,body.reveal-viewport { display:grid; grid-template-rows:auto minmax(0,1fr) auto;
   height:100vh; height:100dvh; overflow:hidden; font-family:var(--body);
@@ -1930,6 +1950,14 @@ function renderBoard(id, root) {
   let activePointer = null;
   let activeTool = '';
   let strokeStarted = 0;
+  let strokeOrigin;
+  let nativeContact = null;
+  let nativeOnlyNote = null;
+  let nativeTap = null;
+  let pendingEnd = 0;
+  let endedSource = '';
+  let sampleSource = '';
+  let sampleTime = 0;
   let bounds;
   let toolbarTap = null;
   const toolbarTouches = new Set();
@@ -2099,10 +2127,34 @@ function renderBoard(id, root) {
     if (!current) return;
     const stroke = current;
     current = null;
+    clearTimeout(pendingEnd);
+    nativeContact = null;
+    endedSource = '';
     activePointer = null;
     activeTool = '';
     if (keep) commit(stroke);
     else { repaint(); if (dirty) save(); }
+  }
+  function beginStroke(sample, tool, pointerId, timeStamp) {
+    closeEditor(true);
+    bounds = canvas.getBoundingClientRect();
+    strokeStarted = timeStamp;
+    strokeOrigin = [sample.clientX,sample.clientY];
+    endedSource = '';
+    sampleTime = timeStamp;
+    sampleSource = pointerId === null ? 'native' : 'pointer';
+    activeTool = tool;
+    activePointer = pointerId;
+    current = {kind:mode, ink, points:[point(sample,bounds)]};
+    draw(current);
+  }
+  function nearOrigin(sample, timeStamp) {
+    return current && Math.abs(timeStamp-strokeStarted)<180 &&
+      Math.hypot(sample.clientX-strokeOrigin[0],sample.clientY-strokeOrigin[1])<18;
+  }
+  function finishOtherStreamSoon() {
+    clearTimeout(pendingEnd);
+    pendingEnd = setTimeout(() => finishStroke(true),170);
   }
   function capture(id, target=canvas) {
     try { target.setPointerCapture?.(id); } catch (_) { /* Capture may already have ended. */ }
@@ -2123,7 +2175,20 @@ function renderBoard(id, root) {
     event.stopPropagation();
     markDirect(event);
     if (toolbarTap) toolbarTap.invalid = true;
+    if (nativeTap) nativeTap.tap.invalid = true;
     bounds = canvas.getBoundingClientRect();
+    // Some WKWebViews dispatch native TouchEvents first and PointerEvents next.
+    // Bind the matching pointer to the existing mark instead of starting again.
+    if (current && nativeContact && activePointer === null && endedSource !== 'pointer' && nearOrigin(event,event.timeStamp) &&
+        (activeTool === tool || (tool === 'pen' && activeTool === 'touch'))) {
+      activePointer = event.pointerId;
+      activeTool = tool;
+      nativeContact.tool = tool;
+      if (tool === 'touch') touchIds.add(event.pointerId);
+      capture(event.pointerId);
+      clearTimeout(pendingEnd);
+      return;
+    }
     if (tool === 'touch') {
       touchIds.add(event.pointerId);
       capture(event.pointerId);
@@ -2152,28 +2217,31 @@ function renderBoard(id, root) {
     if (activePointer !== null) return;
     const p = point(event,bounds);
     if (mode === 'type') { openEditor(p); return; }
-    closeEditor(true);
-    strokeStarted = event.timeStamp;
-    activePointer = event.pointerId;
-    activeTool = tool;
+    beginStroke(event,tool,event.pointerId,event.timeStamp);
     capture(event.pointerId);
-    current = {kind:mode, ink, points:[p]};
-    draw(current);
   }, {passive:false});
-  function appendSamples(event, isUp=false) {
+  function appendSamples(event, isUp=false, source='pointer') {
+    clearTimeout(pendingEnd);
     const tail = current.points[current.points.length-1];
     const added = [];
     let batch;
     try { batch = event.getCoalescedEvents?.(); } catch (_) {}
     // Some Safari deliveries contain only the coalesced samples that preceded the event.
     for (const sample of [...(batch || []), event]) {
+      if (sample.timeStamp < sampleTime) continue;
       const p = point(sample,bounds);
+      // Native and pointer deliveries sometimes repeat the preceding coalesced
+      // locations. Ignore those echoes while accepting fresh points from either stream.
+      if (source !== sampleSource && sample.timeStamp-sampleTime < 45 &&
+          current.points.slice(-6).some(q=>q[0]===p[0] && q[1]===p[1])) continue;
       const previous = added[added.length-1] || tail;
       if (previous[0] === p[0] && previous[1] === p[1]) continue;
       if (isUp && !sample.pressure) p[2] = previous[2];
       added.push(p);
     }
     if (!added.length) return;
+    sampleSource = source;
+    sampleTime = Math.max(sampleTime,event.timeStamp);
     current.points.push(...added);
     draw({kind:current.kind, ink:current.ink, points:[tail,...added]});
   }
@@ -2188,7 +2256,8 @@ function renderBoard(id, root) {
     // A hovering Pencil reports no pressed buttons and no pressure. This also
     // recovers a missing pointerup before its hover trail can connect two marks.
     if (activeTool === 'pen' && event.buttons === 0 && event.pressure === 0) {
-      finishStroke(true);
+      if (nativeContact) { activePointer = null; endedSource='pointer'; finishOtherStreamSoon(); }
+      else finishStroke(true);
       return;
     }
     if (event.cancelable) event.preventDefault();
@@ -2198,7 +2267,11 @@ function renderBoard(id, root) {
     if (ownsStroke(event)) {
       markDirect(event);
       if (event.type === 'pointerup') appendSamples(event,true);
-      finishStroke(event.type === 'pointerup' || activeTool === 'pen');
+      if (nativeContact && activeTool === 'pen') {
+        activePointer = null;
+        endedSource = 'pointer';
+        finishOtherStreamSoon();
+      } else finishStroke(event.type === 'pointerup' || activeTool === 'pen');
     }
     if (event.pointerType === 'touch') {
       if (touchIds.has(event.pointerId) || toolbarTouches.has(event.pointerId)) markDirect(event);
@@ -2213,9 +2286,15 @@ function renderBoard(id, root) {
     if (sameTap(event)) {
       const tap = toolbarTap;
       toolbarTap = null;
-      const hit = document.elementFromPoint(event.clientX,event.clientY)?.closest('button');
-      if (event.type === 'pointerup' && !tap.invalid && !tap.button.disabled && hit === tap.button &&
-          performance.now()-tap.started < 650) tap.button.click();
+      if (event.type === 'pointerup') activateTap(tap,event);
+    }
+  }
+  function activateTap(tap, position) {
+    const hit = document.elementFromPoint(position.clientX,position.clientY)?.closest('button');
+    if (!tap.used && !tap.invalid && !tap.button.disabled && hit === tap.button &&
+        performance.now()-tap.started < 650 && Math.hypot(position.clientX-tap.x,position.clientY-tap.y)<12) {
+      tap.used = true;
+      tap.button.click();
     }
   }
   // Capture loss can belong to an earlier stroke with the same Apple Pencil ID.
@@ -2235,10 +2314,109 @@ function renderBoard(id, root) {
     if (!button || button.disabled || current || event.button !== 0) return;
     if (tool === 'touch' && (toolbarTouches.size > 1 || touchIds.size)) return;
     if (tool === 'mouse' && (event.sourceCapabilities?.firesTouchEvents || performance.now()-lastDirectAt<compatibilityDelay)) return;
-    toolbarTap = {button,tool,id:event.pointerId,x:event.clientX,y:event.clientY,started:performance.now(),invalid:false};
+    toolbarTap = nativeTap?.tap.button === button ? nativeTap.tap :
+      {button,x:event.clientX,y:event.clientY,started:performance.now(),invalid:false};
+    toolbarTap.tool = tool;
+    toolbarTap.id = event.pointerId;
     if (tool !== 'mouse') event.preventDefault();
     capture(event.pointerId,button);
   }, {capture:true,passive:false});
+  function nativeTool(touch) {
+    const isPen = [touch.touchType,touch.webkitTouchType,touch.pointerType,touch.stylusType].some(value=>
+      ['stylus','pen','pencil','applepencil'].includes(String(value || '').toLowerCase()));
+    return isPen ? 'pen' : 'touch';
+  }
+  function nativeCanvasEvent(event) {
+    // Cancel WebKit's native text selection, scrolling and callout on the
+    // writing surface even when a contact is ignored as a palm.
+    if (event.cancelable) event.preventDefault();
+    event.stopPropagation();
+    const changes = Array.from(event.changedTouches || []);
+    const live = Array.from(event.touches || []);
+    const start = event.type === 'touchstart';
+    const moving = event.type === 'touchmove';
+    const up = event.type === 'touchend';
+    const multi = live.length > 1;
+    if (multi) {
+      nativeOnlyNote = null;
+      blockedTouchGesture = true;
+      if (activeTool === 'touch') finishStroke(false);
+    }
+    // Process the explicitly identified stylus first when a palm changes in
+    // the same native event. Size and force alone never classify a touch as pen.
+    changes.sort((a,b)=>Number(nativeTool(b)==='pen')-Number(nativeTool(a)==='pen'));
+    for (const t of changes) {
+      // A new native contact may reuse identifier zero even after WebKit
+      // omitted the preceding touchend. Never join these two physical strokes.
+      if (start && nativeContact && nativeContact.id === t.identifier) finishStroke(activeTool !== 'touch');
+      const tracked = nativeContact !== null && nativeContact.id === t.identifier;
+      const tool = tracked ? nativeContact.tool : nativeTool(t);
+      lastDirectAt = performance.now();
+      if (tool === 'pen') lastPenAt = lastDirectAt;
+      const sample = {clientX:t.clientX,clientY:t.clientY,pointerType:tool,
+        pressure:Math.max(0,Math.min(1,Number(t.force)||.35)),timeStamp:event.timeStamp};
+      if (mode === 'type') {
+        if (start && !multi && editor.hidden) nativeOnlyNote = {id:t.identifier,x:t.clientX,y:t.clientY};
+        if (nativeOnlyNote?.id===t.identifier) {
+          if (Math.hypot(t.clientX-nativeOnlyNote.x,t.clientY-nativeOnlyNote.y)>12) nativeOnlyNote=null;
+          if (!start && !moving && nativeOnlyNote) {
+            if (up && editor.hidden) openEditor(point(sample,canvas.getBoundingClientRect()));
+            nativeOnlyNote=null; pendingNoteTouch=null;
+          }
+        }
+        continue;
+      }
+      if (tool === 'touch' && (!fingerDrawing || multi || blockedTouchGesture ||
+          activeTool === 'pen' || performance.now()-lastPenAt<compatibilityDelay)) continue;
+      if (start || moving) {
+        if (!tracked) {
+          const pair = current && !nativeContact && endedSource !== 'native' && activePointer !== null && activeTool === tool &&
+            (nearOrigin(t,event.timeStamp) || (moving && tool==='pen'));
+          if (!pair) {
+            if (current) finishStroke(activeTool !== 'touch');
+            beginStroke(sample,tool,null,event.timeStamp);
+          }
+          nativeContact = {id:t.identifier,tool};
+          if (toolbarTap) toolbarTap.invalid=true;
+          if (nativeTap) nativeTap.tap.invalid=true;
+        }
+        if (current) appendSamples(sample,false,'native');
+      } else if (tracked && current) {
+        if (up) appendSamples(sample,true,'native');
+        nativeContact = null;
+        if (activePointer !== null && tool === 'pen') { endedSource='native'; finishOtherStreamSoon(); }
+        else finishStroke(up || tool === 'pen');
+      }
+    }
+    if (!live.length && !touchIds.size) blockedTouchGesture=false;
+  }
+  for (const name of ['touchstart','touchmove','touchend','touchcancel']) {
+    canvas.addEventListener(name,nativeCanvasEvent,{capture:true,passive:false});
+    toolbar.addEventListener(name,event=>{
+      if (event.cancelable) event.preventDefault();
+      const changed = Array.from(event.changedTouches || []);
+      if (name === 'touchstart') {
+        const button = event.target.closest?.('button');
+        if (event.touches.length!==1 || current || !button || button.disabled) {
+          if (nativeTap) nativeTap.tap.invalid=true;
+          return;
+        }
+        const t=changed[0]; if (!t) return;
+        const tap=toolbarTap?.button===button ? toolbarTap : {button,x:t.clientX,y:t.clientY,started:performance.now(),invalid:false};
+        nativeTap = {id:t.identifier,tap};
+      } else if (nativeTap) {
+        const t=changed.find(t=>t.identifier===nativeTap.id); if (!t) return;
+        const tap=nativeTap.tap;
+        if (name==='touchmove') {
+          if (Math.hypot(t.clientX-tap.x,t.clientY-tap.y)>12) tap.invalid=true;
+        } else {
+          nativeTap=null;
+          if (name==='touchend') activateTap(tap,t);
+          else tap.invalid=true;
+        }
+      }
+    },{passive:false});
+  }
   toolbar.addEventListener('click',event=>{
     // Pointer actions run once, after a short tap that began and ended on the
     // same enabled control. Native keyboard and assistive clicks use detail 0.
@@ -2248,7 +2426,8 @@ function renderBoard(id, root) {
     }
   },true);
   function blockSelection(event) {
-    if (!event.target.closest('textarea,input,[contenteditable="true"]')) event.preventDefault();
+    const node = event.target.nodeType === 1 ? event.target : event.target.parentElement;
+    if (!node?.closest('textarea,input,[contenteditable="true"]')) event.preventDefault();
   }
   board.addEventListener('selectstart',blockSelection);
   board.addEventListener('contextmenu',blockSelection);
@@ -2302,6 +2481,8 @@ function renderBoard(id, root) {
   function interruptContacts() {
     finishStroke(activeTool !== 'touch');
     toolbarTap = null;
+    nativeTap = null;
+    nativeOnlyNote = null;
     pendingNoteTouch = null;
     touchIds.clear();
     toolbarTouches.clear();
@@ -2349,6 +2530,41 @@ function renderBoard(id, root) {
   let previousFocus = null;
   let boardRelease = null;
   const mounted = new WeakSet();
+  const pageRoot = document.documentElement;
+  const editable = 'textarea,input,[contenteditable]:not([contenteditable="false"])';
+  // iPad selection handles belong to the document, even if the gesture starts
+  // outside the canvas. Limit this input policy to the active writing slide.
+  function clearBoardSelection(force = false) {
+    if (!pageRoot.classList.contains('board-active')) return;
+    if (!force && document.activeElement?.closest(editable)) return;
+    const selection = window.getSelection();
+    if (selection && !selection.isCollapsed) selection.removeAllRanges();
+  }
+  function updateBoardMode() {
+    const active = contents.hidden && chapters[index]?.dataset.mode === 'blackboard';
+    pageRoot.classList.toggle('board-active', active);
+    if (active) clearBoardSelection();
+  }
+  function guardBoardEvent(event) {
+    if (!pageRoot.classList.contains('board-active')) return;
+    const target = event.target?.nodeType === 1 ? event.target : event.target?.parentElement;
+    if (!target || target.closest(editable)) return;
+    const type = event.type;
+    if (type === 'selectstart' || type === 'contextmenu' || type === 'dragstart') {
+      if (event.cancelable) event.preventDefault();
+      clearBoardSelection(true);
+      return;
+    }
+    if (type !== 'touchmove') clearBoardSelection(true);
+    // A passive listener cannot stop the long-press/pan that would claim an
+    // iPad contact. Keep event propagation intact for the canvas ink handlers.
+    // Buttons outside the canvas retain their regular tap and keyboard action.
+    if (event.cancelable && target.closest('.dp-board-canvas')) event.preventDefault();
+  }
+  for (const type of ['pointerdown','mousedown','touchstart','touchmove','selectstart','contextmenu','dragstart']) {
+    document.addEventListener(type,guardBoardEvent,{capture:true,passive:false});
+  }
+  document.addEventListener('selectionchange',()=>clearBoardSelection());
   function show() {
     const section = engine.getCurrentSlide() || chapters[0];
     const old = chapters[index];
@@ -2357,6 +2573,7 @@ function renderBoard(id, root) {
     if (active && old !== section && old.contains(active)) active.blur();
     index = chapters.indexOf(section);
     const mode = section.dataset.mode, id = section.dataset.problem;
+    updateBoardMode();
     if (mode === 'blackboard' && !boardRelease) boardRelease = renderBoard(id,$('.board-area', section));
     if (mode === 'problem' && !mounted.has(section)) renderExample(id,$('.example',section));
     if (mode === 'stem' && !mounted.has(section)) renderStem(id,$('.stem-area',section));
@@ -2374,12 +2591,14 @@ function renderBoard(id, root) {
   function closeMenu(restore=true) {
     if (contents.hidden) return;
     contents.hidden = true;
+    updateBoardMode();
     $('#contents-button').setAttribute('aria-expanded','false');
     if (restore && previousFocus) previousFocus.focus({preventScroll:true});
   }
   function openMenu() {
     previousFocus = document.activeElement;
     contents.hidden = false;
+    updateBoardMode();
     $('#contents-button').setAttribute('aria-expanded','true');
     $('#close-menu').focus({preventScroll:true});
   }
